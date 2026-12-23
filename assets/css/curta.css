@@ -1,0 +1,838 @@
+/* ============================================================
+   CLAUDETE HADDAD · PODOLOGIA — versão curta (mobile-first)
+   Camada própria, declarada por último: sobrescreve sections.css
+   sem reescrever nada do site completo. Só layout e ritmo.
+   ============================================================ */
+
+@layer curta {
+  .c-sec {
+    padding: clamp(46px, 10vw, 96px) 0;
+    position: relative;
+  }
+  /* o cabecalho fixo mede 74px e a pagina nao tem mais trilha de ancoras:
+     sem esta folga o link leva a pessoa para um titulo atras da barra */
+  section[id] { scroll-margin-top: 92px; }
+  .c-sec > .container > .eyebrow { margin-bottom: 12px; }
+  .c-sec h2 { margin: 0 0 14px; max-width: 22ch; }
+  .c-sec .lead { margin-bottom: 0; }
+  .c-sec-head .lead { max-width: min(620px, 100%); }
+
+  /* ----------------------------------------------------------
+     HERO — ela continua sendo a pagina inteira: o retrato ocupa a
+     dobra e o texto pousa no terco de baixo, onde o jaleque ja esta
+     dissolvendo. o rosto nunca e fundo de frase
+     ---------------------------------------------------------- */
+  .c-hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    /* a dobra inteira, sem trilha de ancoras comendo 114px: o cabecalho agora e
+       transparente e mora por cima do retrato, igual ao site completo */
+    min-height: 100svh;
+    padding: 0;
+    background: var(--deep-2);
+  }
+  .c-hero-media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    height: auto;
+    overflow: hidden;
+  }
+  .c-hero-media img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 15%;
+    transform: scale(1.04);
+    transition: transform 2.4s var(--ease-in-out);
+    /* o rodape do retrato original desbota em branco: sobre o verde da dobra
+       isso viria uma mancha atras dos botoes. a mascara dissolve o corpo
+       antes da faixa branca comecar */
+    -webkit-mask-image: linear-gradient(180deg, #000 0 54%, rgba(0, 0, 0, 0.85) 66%, rgba(0, 0, 0, 0.35) 76%, transparent 84%);
+    mask-image: linear-gradient(180deg, #000 0 54%, rgba(0, 0, 0, 0.85) 66%, rgba(0, 0, 0, 0.35) 76%, transparent 84%);
+  }
+  .c-hero.in .c-hero-media img { transform: none; }
+  .c-hero-scrim {
+    position: absolute;
+    inset: 0;
+    /* o escuro comeca onde o rosto dela termina: acima a foto fica limpa, abaixo
+       a faixa vira placa para o creme do titulo nao brigar com o jaleque claro */
+    background:
+      linear-gradient(180deg, rgba(var(--rgb-deep-2), 0.3) 0 6%, transparent 30%,
+        rgba(var(--rgb-deep-2), 0.42) 46%, rgba(var(--rgb-deep-2), 0.8) 62%,
+        rgba(var(--rgb-deep-2), 0.95) 76%, var(--deep-2) 88%),
+      linear-gradient(245deg, transparent 52%, rgba(var(--rgb-accent), 0.22));
+  }
+  .c-hero .grain { position: absolute; inset: 0; }
+  .c-hero-inner {
+    position: relative;
+    z-index: 2;
+    margin-top: 0;
+    padding-top: 0;
+    padding-bottom: clamp(16px, 2.6svh, 30px);
+    background: none;
+    border-radius: 0;
+    /* o titulo herdava a tinta escura do documento: no celular o responsive.css
+       devolvia creme, na tela larga nao havia quem devolvesse e a primeira linha
+       ficava tinta sobre o verde escuro */
+    color: var(--on-deep);
+  }
+  .c-hero .sprig-hero { display: none; }
+  .c-hero-title {
+    font-size: clamp(2rem, 8.2vw, 5.2rem);
+    line-height: 1.05;
+    margin: 8px 0 12px;
+    /* sections.css pinta o titulo com a tinta escura do documento: no fundo
+        escuro da hero a primeira linha (sem <em>) ficava invisivel */
+    color: var(--on-deep);
+  }
+  .c-hero .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 100%;
+    margin-bottom: 0;
+    padding: 6px 12px;
+    border: 1px solid rgba(var(--rgb-bg), 0.18);
+    border-radius: var(--r-pill);
+    background: rgba(var(--rgb-deep-2), 0.5);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    white-space: nowrap;
+    color: var(--accent-bright);
+  }
+  .c-hero .hero-sub { display: none; }
+  .c-hero .hero-cta { gap: 8px 18px; }
+  .c-hero .btn-lg { width: 100%; justify-content: center; }
+  .c-hero .hero-cta-side { width: 100%; justify-content: flex-start; gap: 9px; }
+  /* os dois links com fio embaixo deixavam uma barra branca interrompida no meio
+     da dobra: cada um vira pilula fechada, com o mesmo filete todo autour */
+  .c-hero .btn-ghost {
+    padding: 9px 15px;
+    border: 1px solid rgba(var(--rgb-bg), 0.28);
+    border-radius: var(--r-pill);
+    background: rgba(var(--rgb-deep-2), 0.34);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    font-size: 0.86rem;
+    color: var(--on-deep);
+  }
+  .c-hero .btn-ghost:hover {
+    gap: 12px;
+    color: var(--accent-bright);
+    border-color: rgba(var(--rgb-accent-bright), 0.6);
+    background: rgba(var(--rgb-deep-2), 0.5);
+  }
+
+  /* ----------------------------------------------------------
+     MÍDIA — a faixa que o briefing pedia "lá em cima"
+     ---------------------------------------------------------- */
+  .c-midia { background: var(--deep-2); color: var(--on-deep); padding-bottom: clamp(40px, 9vw, 84px); }
+  .c-midia .eyebrow { color: var(--accent-bright); }
+  .c-midia h2 { color: var(--on-deep); }
+  .c-midia h2 em { color: var(--flag-bright); }
+  .c-midia .lead { color: rgba(var(--rgb-bg), 0.7); }
+  .c-reel {
+    display: flex;
+    gap: 12px;
+    padding-inline: max(var(--gutter), calc((100vw - var(--cw)) / 2 + var(--gutter)));
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    margin-top: clamp(22px, 5vw, 38px);
+    /* o ultimo card morre no vivo da borda: sem o desvanecer a faixa parece
+       cortada em vez de "continua para o lado" */
+    -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 40px), rgba(0, 0, 0, 0) 100%);
+    mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 40px), rgba(0, 0, 0, 0) 100%);
+  }
+  .c-reel::-webkit-scrollbar { display: none; }
+  .c-reel:focus-visible { outline: 2px solid var(--accent-bright); outline-offset: 4px; }
+  .c-reel-item {
+    flex: 0 0 min(72vw, 268px);
+    margin: 0;
+    scroll-snap-align: center;
+    position: relative;
+    border-radius: var(--r-card);
+    overflow: hidden;
+    border: 1px solid rgba(var(--rgb-bg), 0.14);
+    background: var(--deep-3);
+    aspect-ratio: 4 / 5;
+  }
+  .c-reel-item img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.9s var(--ease-out);
+  }
+  .c-reel-item:hover img { transform: scale(1.04); }
+  .c-reel-cap {
+    position: absolute;
+    inset: auto 0 0 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    /* no 320 o chip nao deixa o titulo caber numa linha: a legenda desce */
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    padding: 40px 13px 12px;
+    background: linear-gradient(180deg, rgba(var(--rgb-deep-2), 0), rgba(var(--rgb-deep-2), 0.92));
+    pointer-events: none;
+  }
+  .c-reel-cap > span:first-child {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--on-deep);
+    text-shadow: 0 1px 10px rgba(var(--rgb-deep-2), 0.8);
+  }
+  .c-reel-tag {
+    flex: none;
+    padding: 4px 9px;
+    border-radius: var(--r-pill);
+    border: 1px solid rgba(var(--rgb-bg), 0.3);
+    background: rgba(var(--rgb-bg), 0.12);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--on-deep);
+  }
+  /* o shell do site completo traz capa de texto que a faixa já diz: aqui só
+     o play, o chip e a legenda do cartão */
+  .c-reel-item .video-shell {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    aspect-ratio: auto;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: none;
+  }
+  .c-reel-item .video-cover { padding: 0; gap: 0; background: none; }
+  .c-reel-item .video-cover-title,
+  .c-reel-item .video-cover-hint { display: none; }
+  .c-reel-item .video-chip { position: absolute; top: 10px; left: 10px; justify-self: auto; font-size: 0.62rem; letter-spacing: 0.14em; padding: 4px 9px; }
+  .c-reel-item .video-play { width: 56px; height: 56px; }
+  .c-reel-hint {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(var(--rgb-bg), 0.62);
+    /* sem nowrap: no 320 a frase nao cabia numa linha e o corpo cortava a dica */
+    flex-wrap: wrap;
+  }
+  .c-reel-chev { display: inline-flex; gap: 1px; color: var(--accent-bright); }
+  .c-reel-chev .icon { width: 14px; height: 14px; animation: reelChev 1.6s var(--ease-in-out) infinite; }
+  .c-reel-chev .icon + .icon { animation-delay: 0.2s; }
+  @keyframes reelChev {
+    0%, 100% { opacity: 0.28; transform: translateX(-2px); }
+    50% { opacity: 1; transform: translateX(2px); }
+  }
+  /* a barra do arraste: ela mostra o quanto falta, entao a faixa deixa de
+     parecer uma foto cortada ao meio */
+  .c-reel-bar { margin-top: 15px; }
+  .c-reel-prog {
+    display: block;
+    height: 2px;
+    background: rgba(var(--rgb-bg), 0.15);
+    overflow: hidden;
+  }
+  .c-reel-prog i {
+    display: block;
+    height: 100%;
+    width: 100%;
+    transform: scaleX(0.12);
+    transform-origin: left center;
+    background: linear-gradient(90deg, var(--accent), var(--accent-bright));
+    transition: transform 0.3s var(--ease-out);
+  }
+  .c-reel-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    margin-top: 11px;
+  }
+  .c-reel-side { display: inline-flex; align-items: center; gap: 9px; }
+  .c-reel-count {
+    font-variant-numeric: tabular-nums;
+    font-size: 0.76rem;
+    letter-spacing: 0.08em;
+    color: rgba(var(--rgb-bg), 0.72);
+  }
+  .c-reel-count small { font-size: 0.86em; opacity: 0.55; }
+  .c-reel-arrow {
+    width: 34px;
+    height: 34px;
+    display: inline-grid;
+    place-items: center;
+    padding: 0;
+    border: 1px solid rgba(var(--rgb-bg), 0.22);
+    border-radius: 50%;
+    background: rgba(var(--rgb-bg), 0.06);
+    color: var(--on-deep);
+    cursor: pointer;
+    transition: background 0.25s var(--ease-out), border-color 0.25s var(--ease-out), opacity 0.25s;
+  }
+  .c-reel-arrow:hover:not(:disabled) { background: var(--accent); border-color: var(--accent); color: var(--deep); }
+  .c-reel-arrow:disabled { opacity: 0.28; cursor: default; }
+  .c-reel-arrow .icon { width: 16px; height: 16px; }
+  .c-reel-arrow:focus-visible { outline: 2px solid var(--accent-bright); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) {
+    .c-reel-prog i { transition: none; }
+    .c-reel-chev .icon { animation: none; opacity: 0.9; }
+  }
+  @media (min-width: 701px) {
+    /* no mouse a seta faz o trabalho; a frase sai para nao brigar com ela */
+    .c-reel-hint { font-size: 0.7rem; letter-spacing: 0.14em; }
+  }
+  @media (max-width: 700px) {
+    .c-reel-arrow { display: none; }
+  }
+
+  /* ----------------------------------------------------------
+     SERVIÇOS — oito entradas, uma linha cada
+     ---------------------------------------------------------- */
+  .c-svc { background: linear-gradient(180deg, var(--bg-alt) 0 40%, var(--bg) 100%); }
+  .c-svc-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    margin-top: clamp(22px, 4.5vw, 38px);
+    list-style: none;
+  }
+  .c-svc-item a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 62px;
+    padding: 12px 13px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-card);
+    font-size: 0.92rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--deep-2);
+    transition: border-color var(--dur-fast), transform var(--dur-fast) var(--ease-out), background-color var(--dur-fast);
+  }
+  .c-svc-item a:hover {
+    border-color: rgba(var(--rgb-accent), 0.55);
+    background: rgba(var(--rgb-accent), 0.05);
+    transform: translateY(-2px);
+  }
+  .c-svc-item .icon { width: 17px; height: 17px; color: var(--accent); }
+  .c-svc-item span { flex: 1; }
+  .c-svc-more {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin-top: 18px;
+  }
+  .c-svc-more a { display: inline-flex; align-items: center; min-height: 44px; }
+
+  /* ----------------------------------------------------------
+     SOBRE — retrato + três linhas
+     ---------------------------------------------------------- */
+  .c-about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 128px) minmax(0, 1fr);
+    gap: clamp(18px, 5vw, 30px);
+    align-items: center;
+    margin-top: clamp(22px, 4.5vw, 36px);
+  }
+  .c-about-face {
+    border-radius: var(--r-arch-sm);
+    overflow: hidden;
+    box-shadow: var(--frame);
+  }
+  .c-about-face img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 16%; }
+  .c-about-name { font-family: var(--font-display); font-size: 1.4rem; color: var(--deep-2); }
+  .c-about-role {
+    font-size: 0.74rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent-deep);
+    margin: 3px 0 10px;
+    text-wrap: balance;
+  }
+  .c-about-text { font-size: 0.94rem; line-height: 1.6; color: var(--text-soft); }
+  .c-points { margin-top: 22px; list-style: none; border-top: 1px solid var(--line-strong); }
+  .c-points li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.9rem;
+    line-height: 1.45;
+    font-weight: 500;
+    color: var(--deep-3);
+  }
+  .c-points .icon { width: 17px; height: 17px; margin-top: 2px; color: var(--accent-deep); }
+
+  /* ----------------------------------------------------------
+     VISITA — endereço, horário, contato
+     ---------------------------------------------------------- */
+  .c-visit { background: var(--deep-2); color: var(--on-deep); }
+  .c-visit .eyebrow { color: var(--accent-bright); }
+  .c-visit h2 { color: var(--on-deep); }
+  .c-visit h2 em { color: var(--flag-bright); }
+  .c-visit-list { margin: clamp(20px, 4vw, 32px) 0 26px; list-style: none; }
+  .c-visit-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(var(--rgb-bg), 0.16);
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: rgba(var(--rgb-bg), 0.82);
+    font-style: normal;
+  }
+  .c-visit-list .icon { width: 18px; height: 18px; margin-top: 2px; color: var(--accent-bright); }
+  .c-visit-list strong { display: block; color: var(--on-deep); font-weight: 600; }
+  .c-visit .btn-xl { width: 100%; justify-content: center; }
+  .c-visit-alt {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 22px;
+    margin-top: 18px;
+    font-size: 0.84rem;
+  }
+  .c-visit-alt a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: rgba(var(--rgb-bg), 0.72);
+    text-decoration: underline;
+    text-decoration-color: rgba(var(--rgb-bg), 0.3);
+    text-underline-offset: 3px;
+  }
+  .c-visit-alt a:hover { color: var(--accent-bright); }
+  .c-visit-alt .icon { width: 15px; height: 15px; }
+
+  /* no celular o contato vira um cartao centrado: titulo ao centro com a lista
+     encostada a esquerda parece sobra de layout de desktop */
+  @media (max-width: 700px) {
+    .c-visit { text-align: center; }
+    .c-visit .eyebrow { margin-inline: auto; }
+    .c-visit h2 { margin-inline: auto; max-width: none; }
+    .c-visit-list li { justify-content: center; gap: 10px; }
+    .c-visit-list li:last-child { border-bottom: 0; }
+    .c-visit-list li span { text-align: center; min-width: 0; }
+    .c-visit-list .icon { width: 17px; height: 17px; margin-top: 3px; flex: none; }
+    .c-visit .btn-xl { max-width: 420px; margin-inline: auto; }
+  }
+
+  /* ----------------------------------------------------------
+     O PE — mapa reduzido em duas vistas. No celular o prisma 3D do
+     site completo vira ruído: aqui é desenho, número e folha.
+     ---------------------------------------------------------- */
+  .c-pe { background: linear-gradient(180deg, var(--bg) 0 26%, var(--bg-alt) 100%); }
+  .c-pe-shell {
+    margin-top: clamp(20px, 4.5vw, 34px);
+    padding: 14px 14px 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-card);
+    box-shadow: var(--frame);
+  }
+  .c-pe-tabs {
+    display: flex;
+    gap: 4px;
+    width: fit-content;
+    margin: 0 auto 4px;
+    padding: 4px;
+    background: var(--bg-alt);
+    border-radius: var(--r-pill);
+  }
+  .c-pe-tab {
+    min-height: 38px;
+    padding: 0 20px;
+    border: 0;
+    border-radius: var(--r-pill);
+    background: none;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--deep-3);
+    cursor: pointer;
+    transition: background-color var(--dur-fast), color var(--dur-fast), box-shadow var(--dur-fast);
+  }
+  .c-pe-tab.is-on {
+    background: var(--accent);
+    color: var(--on-accent);
+    box-shadow: 0 8px 18px -12px rgba(var(--rgb-accent), 0.95);
+  }
+  .c-pe-stage {
+    position: relative;
+    width: min(100%, 300px);
+    margin: 0 auto;
+    aspect-ratio: 420 / 660;
+  }
+  .c-pe-face {
+    /* sem estes dois tokens o gradiente do desenho fica sem cor e o pe sai
+       preto: sao os mesmos valores que o mapa do site completo usa no lilas */
+    --fg-1: var(--tint);
+    --fg-2: var(--tint-deep);
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--dur-mid) var(--ease-out);
+  }
+  :root[data-tema="lilas"] .c-pe-face { --fg-1: var(--tint-deep); --fg-2: var(--accent-bright); }
+  .c-pe-face.is-on { opacity: 1; visibility: visible; }
+  /* o desenho traz a etiqueta SOLA/DORSO gravada nele; a legenda embaixo ja diz
+     isso em texto legivel, entao a marca do svg so polui */
+  .c-pe-face .foot-face-tag { display: none; }
+  .c-pe-pins { position: absolute; inset: 0; }
+  .c-pe-pin {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    transform: translate(-50%, -50%);
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(var(--rgb-accent-deep), 0.45);
+    border-radius: 50%;
+    background: rgba(var(--rgb-bg), 0.94);
+    color: var(--accent-deep);
+    font-size: 0.78rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    touch-action: manipulation;
+    box-shadow: 0 7px 16px -9px rgba(var(--rgb-deep-2), 0.75);
+    transition: transform var(--dur-fast) var(--ease-out), background-color var(--dur-fast), color var(--dur-fast);
+  }
+  /* o ponto e pequeno para nao cobrir o desenho: a area de toque e maior */
+  .c-pe-pin::before {
+    content: "";
+    position: absolute;
+    inset: -9px;
+    border-radius: 50%;
+  }
+  .c-pe-pin:hover,
+  .c-pe-pin:focus-visible { transform: translate(-50%, -50%) scale(1.14); }
+  .c-pe-pin.is-on {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
+    transform: translate(-50%, -50%) scale(1.14);
+  }
+  /* a legenda nao e enfeite: e ela que diz o que cada numero do desenho e. em
+       faixa horizontal cortada no lado ela virava adivinhacao, entao vira lista */
+  .c-pe-legend {
+    margin: 18px 0 0;
+    padding: 0;
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-soft);
+  }
+  .c-pe-chips {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin: 6px 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--line);
+  }
+  .c-pe-chip {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    width: 100%;
+    min-height: 46px;
+    padding: 0 4px;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    background: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: left;
+    color: var(--deep-3);
+    cursor: pointer;
+    transition: color var(--dur-fast), background-color var(--dur-fast);
+  }
+  .c-pe-chip .c-pe-num {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    flex: none;
+    border-radius: 50%;
+    background: rgba(var(--rgb-accent), 0.16);
+    color: var(--accent-deep);
+    font-size: 0.76rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .c-pe-chip:hover,
+  .c-pe-chip:focus-visible {
+    background: rgba(var(--rgb-accent), 0.06);
+    color: var(--accent-deep);
+  }
+  .c-pe-chip.is-on { color: var(--accent-deep); }
+  .c-pe-chip.is-on .c-pe-num { background: var(--accent); color: var(--on-accent); }
+  .c-pe-fine {
+    margin-top: 13px;
+    font-size: 0.74rem;
+    line-height: 1.5;
+    text-align: left;
+    color: var(--text-soft);
+  }
+
+  /* ----------------------------------------------------------
+     FOLHA INFERIOR — o conteudo de duvida de cada regiao
+     ---------------------------------------------------------- */
+  .c-sheet {
+    position: fixed;
+    inset: auto 0 0 0;
+    margin: 0;
+    padding: 0;
+    max-width: 100%;
+    max-height: 86svh;
+    overflow: hidden;
+    border: 0;
+    border-radius: var(--r-card) var(--r-card) 0 0;
+    background: var(--surface);
+    color: var(--deep-3);
+    box-shadow: 0 -26px 60px -22px rgba(var(--rgb-deep-2), 0.5);
+    animation: cSheetUp 0.3s var(--ease-out);
+  }
+  .c-sheet::backdrop {
+    background: rgba(var(--rgb-deep-2), 0.55);
+    backdrop-filter: blur(3px);
+  }
+  .c-sheet-inner {
+    position: relative;
+    max-height: 86svh;
+    overflow-y: auto;
+    padding: 10px var(--gutter) calc(22px + env(safe-area-inset-bottom));
+  }
+  .c-sheet-grip {
+    display: block;
+    width: 42px;
+    height: 4px;
+    margin: 0 auto 16px;
+    border-radius: var(--r-pill);
+    background: var(--line-strong);
+  }
+  .c-sheet-x {
+    position: absolute;
+    top: 12px;
+    right: calc(var(--gutter) - 4px);
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--bg);
+    color: var(--deep-3);
+    cursor: pointer;
+  }
+  .c-sheet-x .icon { width: 15px; height: 15px; }
+  .c-sheet-kicker {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-deep);
+  }
+  .c-sheet-kicker .c-pe-num {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    flex: none;
+    border-radius: 50%;
+    background: rgba(var(--rgb-accent), 0.15);
+    font-size: 0.72rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .c-sheet-title {
+    margin: 9px 0 10px;
+    font-family: var(--font-display);
+    font-size: clamp(1.28rem, 1.05rem + 1.4vw, 1.7rem);
+    line-height: 1.22;
+    color: var(--deep-2);
+  }
+  .c-sheet-lead { margin: 0 0 18px; font-size: 0.94rem; line-height: 1.62; color: var(--text-soft); }
+  .c-sheet-sub {
+    margin: 0 0 6px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--deep-3);
+  }
+  .c-sheet-list { margin: 0 0 20px; list-style: none; }
+  .c-sheet-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.9rem;
+    line-height: 1.45;
+    font-weight: 500;
+    color: var(--deep-3);
+  }
+  .c-sheet-list .icon { width: 17px; height: 17px; margin-top: 2px; flex: none; color: var(--accent-deep); }
+  .c-sheet-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+  .c-sheet-actions .btn { flex: 1 1 220px; justify-content: center; }
+  .c-sheet-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--accent-deep);
+    text-decoration: underline;
+    text-decoration-color: rgba(var(--rgb-accent), 0.4);
+    text-underline-offset: 3px;
+  }
+  .c-sheet-more .icon { width: 15px; height: 15px; }
+
+  @keyframes cSheetUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: none; opacity: 1; }
+  }
+  @keyframes cLoadRun {
+    from { transform: translateX(-110%); }
+    to { transform: translateX(300%); }
+  }
+
+  @media (min-width: 720px) {
+    /* retrato vertical nao pode ser fundo de dobra larga: ali a foto e forcada
+       a dar zoom e o rosto dela cai atras do titulo. na tela larga o retrato vira
+       o painel da direita e o texto fica no campo escuro da esquerda */
+    .c-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-content: center;
+      justify-content: normal;
+      min-height: 92svh;
+      padding: calc(var(--header-h) + 24px) 0 clamp(30px, 7svh, 64px);
+    }
+    .c-hero-media {
+      position: absolute;
+      inset: 0 0 0 46%;
+      height: auto;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16%);
+      mask-image: linear-gradient(90deg, transparent 0, #000 16%);
+    }
+    .c-hero-media img { object-position: 52% 16%; -webkit-mask-image: none; mask-image: none; }
+    .c-hero-inner {
+      margin-top: 0;
+      padding-block: 0;
+      /* a coluna do texto para onde o retrato nao alcanca: sem isso o container
+         inteiro (1157px) virava uma faixa de titulos soltos sobre a foto */
+      padding-right: 48%;
+      background: none;
+      border-radius: 0;
+    }
+    .c-hero-scrim {
+      background:
+        linear-gradient(180deg, rgba(var(--rgb-deep-2), 0.34) 0 10%, transparent 40%,
+          rgba(var(--rgb-deep-2), 0.46) 88%, rgba(var(--rgb-deep-2), 0.72) 100%),
+        linear-gradient(245deg, transparent 40%, rgba(var(--rgb-accent), 0.26));
+    }
+    .c-hero-title { max-width: none; font-size: clamp(2.2rem, 1.1rem + 3vw, 4rem); }
+    .c-hero .hero-eyebrow { background: rgba(var(--rgb-deep-2), 0.62); border-color: rgba(var(--rgb-bg), 0.24); }
+    .c-hero .btn-lg { width: auto; }
+    .c-hero .hero-cta-side { width: auto; }
+    .c-reel-item { flex-basis: 244px; }
+    .c-svc-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .c-about-grid { grid-template-columns: minmax(0, 190px) minmax(0, 1fr); align-items: start; }
+    .c-sec { padding: clamp(72px, 8vw, 120px) 0; }
+    /* na tela larga o cartao fechado manda: sem o teto ele vira uma faixa
+       branca de 1150px com um pe de 330px boiando no meio */
+    .c-pe-shell { padding: 22px 26px 26px; max-width: 660px; margin-inline: auto; }
+    .c-pe-stage { width: min(100%, 330px); }
+    .c-pe-chips { grid-template-columns: 1fr 1fr; column-gap: 14px; }
+    .c-pe-legend, .c-pe-fine { text-align: center; }
+    .c-pe-fine { max-width: 46ch; margin-inline: auto; text-align: center; }
+    .c-sheet {
+      bottom: 26px;
+      width: min(560px, calc(100vw - 48px));
+      margin-inline: auto;
+      border-radius: var(--r-card);
+      box-shadow: 0 30px 70px -24px rgba(var(--rgb-deep-2), 0.6);
+    }
+    .c-sheet-inner { padding-bottom: 26px; }
+    .c-sheet-grip { display: none; }
+  }
+  @media (orientation: landscape) and (max-height: 510px) and (pointer: coarse) {
+    .c-hero { min-height: 440px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .c-hero-media img { transform: none; transition: none; }
+    .c-reel-item img { transition: none; }
+    .c-reel { scroll-snap-type: none; }
+    .c-pe-face, .c-pe-tab, .c-pe-pin, .c-pe-chip { transition: none; }
+    .c-sheet { animation: none; }
+  }
+}
+
+@layer curta {
+  /* na dobra da curta o cabecalho pega o painel escuro de um lado e o muro
+     claro do retrato do outro: sem base nenhuma as duas bordas se perdem.
+     o veu e so na altura da barra e morre antes do conteudo da hero */
+  .site-header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity var(--dur-mid) var(--ease-soft);
+    background: linear-gradient(180deg,
+      rgba(var(--rgb-deep-2), 0.66) 0%,
+      rgba(var(--rgb-deep-2), 0.34) 52%,
+      rgba(var(--rgb-deep-2), 0) 100%);
+  }
+  .site-header:not(.scrolled)::before { opacity: 1; }
+  .site-header .header-inner { position: relative; z-index: 1; }
+  .site-header:not(.scrolled) .brand-text strong { color: var(--bg); }
+  .site-header:not(.scrolled) .brand-text small { color: var(--accent-bright); }
+  .site-header:not(.scrolled) .brand-face {
+    box-shadow: 0 0 0 1px rgba(var(--rgb-bg), 0.4), 0 8px 18px -10px rgba(var(--rgb-deep-2), 0.8);
+  }
+  .site-header:not(.scrolled) .main-nav a { color: rgba(var(--rgb-bg), 0.86); }
+  .site-header:not(.scrolled) .main-nav a:hover,
+  .site-header:not(.scrolled) .main-nav a.active { color: var(--bg); }
+}

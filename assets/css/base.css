@@ -1,0 +1,243 @@
+/* ============================================================
+   CLAUDETE HADDAD · PODOLOGIA — fundação
+   Camada 2/6 · base: reset, tipografia, cascas de seção
+   ============================================================ */
+
+@layer base {
+  *,
+  *::before,
+  *::after { box-sizing: border-box; }
+
+  * { margin: 0; padding: 0; }
+
+  html {
+    scroll-behavior: smooth;
+    scrollbar-color: var(--accent-deep) var(--tint);
+    scrollbar-width: thin;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--font-body);
+    font-size: clamp(1rem, 0.96rem + 0.2vw, 1.06rem);
+    line-height: var(--lh-body);
+    color: var(--text);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  body.menu-open { overflow: hidden; }
+
+  /* o Safari iOS so para de rolar de verdade quando o body sai do fluxo;
+     core.js guarda o scrollY em body.style.top e devolve ao fechar */
+  body.modal-open {
+    position: fixed;
+    left: 0;
+    right: 0;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  img,
+  svg,
+  video { display: block; max-width: 100%; }
+  img { height: auto; }
+
+  a { color: inherit; text-decoration: none; }
+  ul, ol { list-style: none; }
+  button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    text-align: inherit;
+  }
+  address { font-style: normal; }
+  ::selection { background: var(--tint-deep); color: var(--deep-2); }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  [id] { scroll-margin-top: calc(var(--header-h) + 12px); }
+
+  .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+  .icon { width: 20px; height: 20px; flex: none; }
+
+  /* ---------- estrutura ---------- */
+  .container {
+    width: min(var(--cw), 100% - (var(--gutter) * 2));
+    margin-inline: auto;
+  }
+
+  .skip-link {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: var(--z-intro);
+    min-height: 44px;
+    padding: 10px 18px;
+    background: var(--deep);
+    color: var(--bg);
+    border-radius: var(--r-pill);
+    font-size: 0.85rem;
+    transform: translateY(-260%);
+    transition: transform 0.3s var(--ease-out);
+  }
+  .skip-link:focus-visible { transform: translateY(0); }
+
+  section { position: relative; }
+
+  .section-dark { background: var(--deep); color: var(--on-deep-soft); }
+  .section-blush { background: var(--tint); }
+  .section-ivory { background: var(--bg-alt); }
+
+  .section-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .section-bg > * { position: absolute; }
+
+  .grain {
+    inset: 0;
+    opacity: var(--grain-alpha);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.22'/%3E%3C/svg%3E");
+  }
+
+  .glow {
+    width: 46vw;
+    height: 46vw;
+    border-radius: 50%;
+    filter: blur(70px);
+    opacity: var(--glow-alpha);
+  }
+  .glow-a { top: -14vw; left: -10vw; background: radial-gradient(circle, rgba(var(--rgb-accent-bright), 0.5), transparent 68%); }
+  .glow-b { right: -12vw; bottom: -18vw; background: radial-gradient(circle, rgba(var(--rgb-accent), 0.42), transparent 68%); }
+  .glow-c { top: 20%; left: 50%; width: 34vw; height: 34vw; background: radial-gradient(circle, rgba(var(--rgb-accent-bright), 0.3), transparent 70%); }
+
+  .watermark {
+    right: -1.5%;
+    bottom: -5%;
+    font-family: var(--font-display);
+    font-style: var(--wm-style);
+    font-weight: var(--wm-weight);
+    font-size: clamp(9rem, 22vw, 21rem);
+    line-height: 0.85;
+    color: rgba(var(--rgb-accent-bright), 0.08);
+    user-select: none;
+    white-space: nowrap;
+  }
+  .section-dark .watermark { color: rgba(var(--rgb-bg), 0.07); }
+  .watermark-sm { font-size: clamp(7rem, 14vw, 15rem); }
+
+  /* ---------- tipografia ---------- */
+  img { filter: var(--img-filter); }
+
+  h1, h2, h3, h4,
+  .pull-quote {
+    font-family: var(--font-display);
+    font-weight: var(--title-weight);
+    font-style: var(--title-italic);
+    text-transform: var(--title-transform);
+    line-height: var(--lh-tight);
+    letter-spacing: -0.015em;
+    color: var(--deep-2);
+    text-wrap: balance;
+  }
+
+  h2 { font-size: clamp(2.15rem, 1.35rem + 2.6vw, 3.6rem); }
+  h3 { font-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.5rem); line-height: 1.2; }
+  h4 { font-size: 1.06rem; }
+
+  /* o em do titulo e o unico acento cromatico da linha: em #9868a8 sobre o
+     lilas-claro do fundo a hairline da serif some, entao o texto usa o tom
+     profundo e o #9868a8 fica nos preenchimentos */
+  h1 em, h2 em, h3 em, h4 em,
+  .pull-quote em, .modal-title em {
+    font-style: italic;
+    color: var(--accent-deep);
+  }
+
+  .section-dark h2,
+  .section-dark h3,
+  .section-dark .modal-title { color: var(--bg); }
+  .section-dark h2 em, .section-dark h3 em { color: var(--accent-bright); }
+
+  p { max-width: 68ch; }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.75rem;
+    font-weight: var(--eyebrow-weight);
+    letter-spacing: var(--track-eyebrow);
+    text-transform: var(--eyebrow-transform);
+    color: var(--accent-deep);
+    margin-bottom: 18px;
+  }
+  .section-dark .eyebrow,
+  .site-footer .eyebrow { color: var(--accent-bright); }
+
+  .lead {
+    font-size: clamp(1.02rem, 0.98rem + 0.3vw, 1.18rem);
+    color: var(--text-soft);
+    max-width: 54ch;
+  }
+  .lead-light { color: var(--on-deep-soft); }
+  .lead strong { color: var(--deep-2); font-weight: 600; }
+  .section-dark .lead strong { color: var(--bg); }
+
+  .section-head {
+    display: grid;
+    gap: clamp(20px, 3vw, 64px);
+    align-items: end;
+    margin-bottom: clamp(38px, 5vw, 72px);
+  }
+  .section-head-center {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    max-width: 780px;
+    margin-inline: auto;
+  }
+  .section-head-center .lead { margin-inline: auto; }
+
+  /* ---------- rótulos ---------- */
+  .flag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: var(--r-pill);
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    width: max-content;
+  }
+  .flag-soft {
+    background: rgba(var(--rgb-bg), 0.86);
+    color: var(--deep);
+    border: 1px solid var(--line);
+  }
+  .flag-real {
+    background: rgba(var(--rgb-accent), 0.92);
+    color: #fff;
+  }
+  .flag-clinical {
+    background: rgba(var(--rgb-deep-2), 0.86);
+    color: var(--tint);
+    border: 1px solid rgba(var(--rgb-accent-bright), 0.4);
+  }
+
+  /* notas internas de producao nunca aparecem na versao publica: ?checklist=1 as revela */
+  html:not([data-checklist]) .only-checklist { display: none !important; }
+}

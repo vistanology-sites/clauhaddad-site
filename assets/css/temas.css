@@ -1,0 +1,454 @@
+/* ============================================================
+   CLAUDETE HADDAD · PODOLOGIA — temas
+   Camada 7 (ultima) · identidades completas sobre o mesmo
+   contrato de tokens. O padrao do tokens.css e "Rose"; aqui
+   vivem Jardim, Mare, Noir e Orquidea.
+   Regra do projeto: nada de cor literal fora daqui e de tokens.css.
+   ============================================================ */
+
+@layer tokens {
+  /* ----------------------------------------------------------
+     LILAS — cor da touca dela, amostrada da foto real (media #9766a8):
+     lilas e roxo na base, ouro champanhe e branco-osso nos filetes
+     ---------------------------------------------------------- */
+  :root[data-tema="lilas"] {
+    --deep: #3a2547;
+    --deep-2: #2a1a34;
+    --deep-3: #55376a;
+    --accent-deep: #6b4a80;
+    --accent-mid: #7d5490;
+    --accent: #9868a8;
+    --accent-bright: #d9b8e4;
+    --tint: #f0e6f5;
+    --tint-deep: #e3d2ee;
+    --bg: #fbf8fc;
+    --bg-alt: #f5eefa;
+    --surface: #ffffff;
+    --text: #2b2036;
+    --text-soft: #60506e;
+    --on-deep: #fbf8fc;
+    --on-accent: #fdfbff;
+    --flag: #7b5a15;
+    --flag-bright: #e0c184;
+    --rgb-flag-bright: 224, 193, 132;
+
+    --rgb-deep: 58, 37, 71;
+    --rgb-deep-2: 42, 26, 52;
+    --rgb-deep-3: 85, 55, 106;
+    --rgb-accent: 152, 104, 168;
+    --rgb-accent-bright: 217, 184, 228;
+    --rgb-accent-deep: 107, 74, 128;
+    --rgb-bg: 251, 248, 252;
+    --rgb-tint: 240, 230, 245;
+    --rgb-tint-deep: 227, 210, 238;
+    --rgb-flag: 123, 90, 21;
+    --rgb-shadow: 48, 30, 60;
+
+    /* sobre o #fbf8fc o hairline padrao de 14% desaparece: os separadores
+       precisam ser vistos na area branca, nao só no papel */
+    --line: rgba(var(--rgb-deep), 0.19);
+    --line-strong: rgba(var(--rgb-deep), 0.34);
+
+    --font-display: "Instrument Serif", "Display Lilás Fallback", Georgia, serif;
+    --font-body: "Manrope", "Body Lilás Fallback", "Segoe UI", system-ui, sans-serif;
+    --lh-tight: 1.02;
+    --lh-body: 1.7;
+    --track-eyebrow: 0.26em;
+    --title-weight: 400;
+    --title-italic: normal;
+    --wm-style: normal;
+    --wm-weight: 400;
+    --eyebrow-weight: 500;
+    --btn-transform: none;
+    --btn-track: 0.02em;
+    --btn-weight: 600;
+
+    --r-arch: 999px 999px 10px 10px;
+    --r-arch-sm: 260px 260px 12px 12px;
+    --r-lg: 20px;
+    --r-md: 16px;
+    --r-sm: 12px;
+    --r-btn: 999px;
+
+    /* a foto dela ja e lilas de verdade: aqui o tratamento so unifica a
+       temperatura, nunca muda a cor da touca nem do jaleco */
+    --img-filter: saturate(1.02) brightness(1.02) contrast(1.02);
+    --ilus-filter: saturate(0.92) brightness(1.01) contrast(1.02);
+    --grain-alpha: 0.4;
+    --glow-alpha: 0.5;
+    --focus-ring: rgba(var(--rgb-accent), 0.6);
+    --frame: 0 0 0 1px rgba(var(--rgb-flag-bright), 0.4), 0 0 0 12px var(--bg),
+      0 0 0 13px rgba(var(--rgb-accent), 0.22), var(--shadow-soft);
+  }
+
+  /* ----------------------------------------------------------
+     MARE — costa ao amanhecer: petrleo, giz, agua-viva
+     ---------------------------------------------------------- */
+  :root[data-tema="mare"] {
+    --deep: #123039;
+    --deep-2: #0a2027;
+    --deep-3: #1d4a57;
+    --accent-deep: #12414c;
+    --accent-mid: #1b5e6c;
+    --accent: #1f6b78;
+    --accent-bright: #8fc6ce;
+    --tint: #cfe1de;
+    --tint-deep: #b4cfcb;
+    --bg: #f1f5f4;
+    --bg-alt: #e6eeed;
+    --surface: #ffffff;
+    --text: #14262c;
+    --text-soft: #4c6670;
+    --on-deep: #f1f5f4;
+    --on-accent: #f6fbfb;
+    --flag: #8f4a1c;
+    --flag-bright: #d89a5e;
+    --rgb-flag-bright: 216, 154, 94;
+
+    --rgb-deep: 18, 48, 57;
+    --rgb-deep-2: 10, 32, 39;
+    --rgb-deep-3: 29, 74, 87;
+    --rgb-accent: 31, 107, 120;
+    --rgb-accent-bright: 143, 198, 206;
+    --rgb-accent-deep: 18, 65, 76;
+    --rgb-bg: 241, 245, 244;
+    --rgb-tint: 207, 225, 222;
+    --rgb-tint-deep: 180, 207, 203;
+    --rgb-flag: 143, 74, 28;
+    --rgb-shadow: 12, 36, 44;
+
+    --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+    --font-body: "Schibsted Grotesk", "Segoe UI", system-ui, sans-serif;
+    --lh-tight: 1.06;
+    --lh-body: 1.66;
+    --track-eyebrow: 0.18em;
+    --title-weight: 400;
+    --title-italic: normal;
+    --wm-style: italic;
+    --wm-weight: 400;
+    --eyebrow-weight: 600;
+    --btn-transform: none;
+    --btn-track: 0.01em;
+    --btn-weight: 600;
+
+    --r-arch: 220px 220px 22px 22px;
+    --r-arch-sm: 200px 200px 18px 18px;
+    --r-lg: 30px;
+    --r-md: 20px;
+    --r-sm: 14px;
+    --r-btn: 999px;
+
+    --img-filter: saturate(0.92) hue-rotate(-6deg) brightness(1.02);
+    --grain-alpha: 0.3;
+    --glow-alpha: 0.5;
+    --focus-ring: rgba(var(--rgb-accent), 0.55);
+  }
+
+  /* ----------------------------------------------------------
+     NOIR — galeria: grafite, calcario, cobalto
+     ---------------------------------------------------------- */
+  :root[data-tema="noir"] {
+    --deep: #1a1a18;
+    --deep-2: #0f0f0e;
+    --deep-3: #2e2e2b;
+    --accent-deep: #10345f;
+    --accent-mid: #17457c;
+    --accent: #1d4e8c;
+    --accent-bright: #8fb4de;
+    --tint: #dadad4;
+    --tint-deep: #c6c6be;
+    --bg: #ededea;
+    --bg-alt: #e4e4e0;
+    --surface: #fafaf8;
+    --text: #141412;
+    --text-soft: #55564f;
+    --on-deep: #f2f2ee;
+    --on-accent: #ffffff;
+    --flag: #6f4f0e;
+    --flag-bright: #cfa94f;
+    --rgb-flag-bright: 207, 169, 79;
+
+    --rgb-deep: 26, 26, 24;
+    --rgb-deep-2: 15, 15, 14;
+    --rgb-deep-3: 46, 46, 43;
+    --rgb-accent: 29, 78, 140;
+    --rgb-accent-bright: 143, 180, 222;
+    --rgb-accent-deep: 16, 52, 95;
+    --rgb-bg: 237, 237, 234;
+    --rgb-tint: 218, 218, 212;
+    --rgb-tint-deep: 198, 198, 190;
+    --rgb-flag: 111, 79, 14;
+    --rgb-shadow: 20, 20, 18;
+
+    --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+    --font-body: "Inter Tight", "Segoe UI", system-ui, sans-serif;
+    --lh-tight: 0.96;
+    --lh-body: 1.62;
+    --track-eyebrow: 0.3em;
+    --title-weight: 650;
+    --title-italic: normal;
+    --title-transform: none;
+    --wm-style: normal;
+    --wm-weight: 700;
+    --eyebrow-weight: 700;
+    --btn-transform: uppercase;
+    --btn-track: 0.14em;
+    --btn-weight: 700;
+
+    --r-arch: 2px;
+    --r-arch-sm: 2px;
+    --r-lg: 2px;
+    --r-md: 2px;
+    --r-sm: 2px;
+    --r-btn: 2px;
+    --r-pill: 2px;
+
+    --img-filter: saturate(0.55) contrast(1.14);
+    --grain-alpha: 0.2;
+    --glow-alpha: 0.26;
+    --focus-ring: rgba(var(--rgb-accent), 0.7);
+
+    --shadow-soft: 0 18px 40px -24px rgba(var(--rgb-shadow), 0.4);
+    --shadow-lift: 0 26px 60px -30px rgba(var(--rgb-shadow), 0.5);
+    --shadow-chip: 0 8px 18px -12px rgba(var(--rgb-shadow), 0.45);
+  }
+
+  /* ----------------------------------------------------------
+     ORQUIDEA — orquidario: lilas, ouro champanhe, branco leitoso
+     ---------------------------------------------------------- */
+  :root[data-tema="orquidea"] {
+    --deep: #2b2138;
+    --deep-2: #1d1626;
+    --deep-3: #3f3153;
+    --accent-deep: #4a3a63;
+    --accent-mid: #63507e;
+    --accent: #7a5f96;
+    --accent-bright: #c9b6e0;
+    --tint: #e9e1f1;
+    --tint-deep: #d7c9e6;
+    --bg: #f7f5f9;
+    --bg-alt: #efe9f6;
+    --surface: #ffffff;
+    --text: #251c30;
+    --text-soft: #5d5170;
+    --on-deep: #f7f5f9;
+    --on-accent: #fdfbff;
+    --flag: #8a6a20;
+    --flag-bright: #d9b871;
+    --rgb-flag-bright: 217, 184, 113;
+
+    --rgb-deep: 43, 33, 56;
+    --rgb-deep-2: 29, 22, 38;
+    --rgb-deep-3: 63, 49, 83;
+    --rgb-accent: 122, 95, 150;
+    --rgb-accent-bright: 201, 182, 224;
+    --rgb-accent-deep: 74, 58, 99;
+    --rgb-bg: 247, 245, 249;
+    --rgb-tint: 233, 225, 241;
+    --rgb-tint-deep: 215, 201, 230;
+    --rgb-flag: 138, 106, 32;
+    --rgb-shadow: 38, 28, 50;
+
+    --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+    --font-body: "Inter Tight", "Segoe UI", system-ui, sans-serif;
+    --lh-tight: 1.04;
+    --lh-body: 1.68;
+    --track-eyebrow: 0.24em;
+    --title-weight: 450;
+    --title-italic: normal;
+    --wm-style: italic;
+    --wm-weight: 400;
+    --eyebrow-weight: 600;
+    --btn-transform: none;
+    --btn-track: 0.04em;
+    --btn-weight: 600;
+
+    --r-arch: 999px 999px 30px 30px;
+    --r-arch-sm: 240px 240px 18px 18px;
+    --r-lg: 30px;
+    --r-md: 22px;
+    --r-sm: 14px;
+    --r-pill: 999px;
+    --r-btn: 999px;
+
+    --img-filter: saturate(0.9) hue-rotate(8deg) brightness(1.03);
+    --ilus-filter: saturate(0.9) brightness(1.01) contrast(1.02);
+    --grain-alpha: 0.34;
+    --glow-alpha: 0.55;
+    --focus-ring: rgba(var(--rgb-accent), 0.6);
+    --frame: 0 0 0 1px rgba(var(--rgb-flag-bright), 0.44), 0 0 0 11px var(--bg),
+      0 0 0 12px rgba(var(--rgb-accent), 0.22), var(--shadow-soft);
+  }
+}
+
+@layer responsive {
+  /* ---------- seletor de revisao ---------- */
+  .tema-switch {
+    position: fixed;
+    left: 12px;
+    top: calc(var(--header-h) + 12px);
+    z-index: var(--z-review);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 5px;
+    border-radius: 999px;
+    background: rgba(var(--rgb-deep-2), 0.92);
+    box-shadow: var(--shadow-lift);
+    backdrop-filter: blur(8px);
+  }
+  .tema-switch button {
+    padding: 8px 15px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: rgba(var(--rgb-bg), 0.72);
+    font: 600 0.78rem/1 var(--font-body);
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+  }
+  .tema-switch button:hover { color: rgb(var(--rgb-bg)); }
+  .tema-switch button[aria-pressed="true"] {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  /* ---------- LILAS: assinatura da identidade ---------- */
+  :root[data-tema="lilas"] .section-dark .steps::before,
+  :root[data-tema="lilas"] .steps::before {
+    background: linear-gradient(180deg, transparent, rgba(var(--rgb-accent), 0.4), transparent);
+  }
+  /* o bloco escuro nao e roxo chapado: entra luz de orquidea no topo e
+     calor de ouro no pe, senao vira mancha escura no celular */
+  :root[data-tema="lilas"] .section-dark {
+    background-image:
+      radial-gradient(110% 70% at 12% -10%, rgba(var(--rgb-accent), 0.5) 0%, transparent 56%),
+      radial-gradient(90% 60% at 92% 108%, rgba(var(--rgb-flag-bright), 0.12) 0%, transparent 60%);
+    background-color: var(--deep);
+  }
+  :root[data-tema="lilas"] .sprig { color: var(--flag); }
+  :root[data-tema="lilas"] .sprig circle { fill: var(--flag-bright); }
+  :root[data-tema="lilas"] .pulse-dot {
+    background: var(--flag-bright);
+    --rgb-pulse: var(--rgb-flag-bright);
+  }
+  :root[data-tema="lilas"] .hero-plate { border-color: rgba(var(--rgb-flag-bright), 0.34); }
+  :root[data-tema="lilas"] .watermark {
+    letter-spacing: -0.03em;
+    color: rgba(var(--rgb-accent), 0.12);
+  }
+  :root[data-tema="lilas"] .section-dark .watermark {
+    color: rgba(var(--rgb-accent-bright), 0.08);
+  }
+  :root[data-tema="lilas"] .section-dark .eyebrow,
+  :root[data-tema="lilas"] .site-footer .eyebrow {
+    color: var(--accent-bright);
+  }
+  :root[data-tema="lilas"] .veil {
+    background:
+      radial-gradient(120% 90% at 50% 38%, rgba(var(--rgb-accent-bright), 0.22), transparent 58%),
+      radial-gradient(90% 70% at 50% 100%, rgba(var(--rgb-accent), 0.18), transparent 62%),
+      var(--deep-2);
+  }
+  :root[data-tema="lilas"] .marquee-track span:nth-child(even) {
+    color: var(--accent-deep);
+  }
+  :root[data-tema="lilas"] .hero-arc { color: rgba(var(--rgb-accent), 0.26); }
+  :root[data-tema="lilas"] .hero-vertical { color: var(--accent-deep); opacity: 0.85; }
+  /* o pe do mapa vive sobre o marfim: com o tint puro ele e mais claro que o
+     fundo e desaparece; o bright do acento da volume sem sair da paleta */
+  :root[data-tema="lilas"] .foot-face {
+    --fg-1: var(--tint-deep);
+    --fg-2: var(--accent-bright);
+  }
+  :root[data-tema="lilas"] .foot-region > * {
+    fill: rgba(var(--rgb-accent), 0.08);
+    stroke: rgba(var(--rgb-accent-deep), 0.34);
+  }
+  :root[data-tema="lilas"] .foot-nails > * { fill: rgba(var(--rgb-bg), 0.86); }
+  /* a luz do fundo da hero puxa para o lilas claro: e o que faz a primeira
+     dobra ler "roxo" antes de qualquer texto */
+  :root[data-tema="lilas"] .glow-a {
+    background: radial-gradient(circle, rgba(var(--rgb-accent-bright), 0.62), transparent 68%);
+  }
+  :root[data-tema="lilas"] .glow-b {
+    background: radial-gradient(circle, rgba(var(--rgb-accent), 0.44), transparent 68%);
+  }
+  :root[data-tema="lilas"] .glow-c {
+    background: radial-gradient(circle, rgba(var(--rgb-accent-bright), 0.34), transparent 70%);
+  }
+  /* grade de cor sobre a foto dela: a touca ja e lilas de verdade, entao o
+     banho so unifica o resto do quadro; acima de 0,25 a pele fica magenta.
+     isolation no arch: sem ele o mix-blend-mode desceria ate o fundo da pagina */
+  :root[data-tema="lilas"] .hero-arch { isolation: isolate; }
+  :root[data-tema="lilas"] .hero-scrim {
+    background:
+      linear-gradient(180deg, rgba(var(--rgb-deep-2), 0.46) 0%, rgba(var(--rgb-deep-2), 0.2) 13%, transparent 30%, rgba(var(--rgb-deep-2), 0.46)),
+      linear-gradient(200deg, rgba(var(--rgb-accent), 0.22), transparent 48%, rgba(var(--rgb-deep-3), 0.26));
+  }
+  :root[data-tema="lilas"] .hero-scrim::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--accent);
+    mix-blend-mode: color;
+    opacity: 0.22;
+  }
+
+  /* ---------- MARE: linhas de mare nos blocos escuros ---------- */
+  :root[data-tema="mare"] .section-dark {
+    background-image: repeating-linear-gradient(
+      180deg,
+      rgba(var(--rgb-bg), 0.05) 0 1px,
+      transparent 1px 54px
+    );
+  }
+  :root[data-tema="mare"] .gallery-btn {
+    border-radius: 160px 160px 14px 14px;
+  }
+
+  /* ---------- NOIR: grade dura, tipografia de vitrine ---------- */
+  :root[data-tema="noir"] .hero-arch,
+  :root[data-tema="noir"] .about-frame, :root[data-tema="noir"] .tech-frame, :root[data-tema="noir"] .gallery-btn, :root[data-tema="noir"] .modal-media {
+    border-radius: 0;
+  }
+  :root[data-tema="noir"] .section-head {
+    border-top: 1px solid var(--line-strong);
+    padding-top: clamp(18px, 2vw, 30px);
+  }
+  :root[data-tema="noir"] h1,
+  :root[data-tema="noir"] h2 {
+    font-size: clamp(3.4rem, 2.4rem + 2.4vw, 5.4rem);
+    font-weight: 700;
+  }
+  :root[data-tema="noir"] .btn {
+    padding-inline: 22px;
+  }
+  :root[data-tema="noir"] .flag {
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  /* ---------- ORQUIDEA: petala, filete de ouro, veu lilas ---------- */
+  :root[data-tema="orquidea"] .section-dark {
+    background-image: radial-gradient(120% 82% at 10% -6%, rgba(var(--rgb-accent), 0.46) 0%, transparent 58%),
+      radial-gradient(96% 72% at 94% 106%, rgba(var(--rgb-flag-bright), 0.14) 0%, transparent 62%);
+  }
+  :root[data-tema="orquidea"] .gallery-btn,
+  :root[data-tema="orquidea"] .modal-media,
+  :root[data-tema="orquidea"] .video-shell {
+    border-radius: 220px 220px 18px 18px;
+  }
+  :root[data-tema="orquidea"] .eyebrow::after {
+    content: "";
+    width: 30px;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(var(--rgb-flag-bright), 0.95), transparent);
+  }
+  :root[data-tema="orquidea"] .watermark { letter-spacing: 0.01em; }
+  :root[data-tema="orquidea"] .steps::before {
+    background: linear-gradient(180deg, transparent, rgba(var(--rgb-flag-bright), 0.42), transparent);
+  }
+  :root[data-tema="orquidea"] .flag-real { letter-spacing: 0.18em; }
+}

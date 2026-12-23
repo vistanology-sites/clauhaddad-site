@@ -1,0 +1,360 @@
+/* ============================================================
+   CLAUDETE HADDAD · PODOLOGIA — "Estou com um problema"
+   Camada declarada por ultimo: vale igual nas duas paginas sem
+   que nenhuma precise reescrever o css da outra.
+   ============================================================ */
+@layer problema;
+
+@layer problema {
+  /* ---------- a porta de entrada, embaixo do agendar ---------- */
+  .hero-cta-note {
+    margin-top: 10px;
+  }
+  .pwb-open {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas:
+      "icon title arrow"
+      "icon desc arrow";
+    align-items: center;
+    column-gap: 12px;
+    width: 100%;
+    min-height: 56px;
+    padding: 8px 14px;
+    border: 1px solid rgba(var(--rgb-bg), 0.26);
+    border-radius: 16px;
+    background: rgba(var(--rgb-bg), 0.07);
+    color: var(--on-deep);
+    text-align: left;
+    cursor: pointer;
+    transition: border-color var(--dur-fast), background-color var(--dur-fast);
+  }
+  .pwb-open > .icon:first-child { grid-area: icon; width: 19px; height: 19px; color: var(--accent-bright); }
+  .pwb-open-t { grid-area: title; font-size: 0.95rem; font-weight: 700; }
+  .pwb-open-d {
+    grid-area: desc;
+    font-size: 0.76rem;
+    font-weight: 500;
+    line-height: 1.4;
+    color: rgba(var(--rgb-bg), 0.62);
+  }
+  .pwb-open .pwb-open-arrow { grid-area: arrow; width: 15px; height: 15px; opacity: 0.7; }
+  .pwb-open:hover {
+    background: rgba(var(--rgb-bg), 0.13);
+    border-color: rgba(var(--rgb-accent-bright), 0.6);
+  }
+  .pwb-open-hint {
+    margin: 9px 2px 0;
+    font-size: 0.76rem;
+    line-height: 1.5;
+    color: rgba(var(--rgb-bg), 0.6);
+  }
+  /* fora da hero o bloco e claro, entao o mesmo botao inverte de pele */
+  .pwb-open-on-light {
+    border-color: rgba(var(--rgb-deep), 0.2);
+    background: rgba(var(--rgb-accent), 0.07);
+    color: var(--deep-2);
+  }
+  .pwb-open-on-light .icon { color: var(--accent-deep); }
+  .pwb-open-on-light .pwb-open-d { color: var(--text-soft); }
+  .pwb-open-on-light:hover {
+    background: rgba(var(--rgb-accent), 0.12);
+    border-color: rgba(var(--rgb-accent), 0.55);
+  }
+  /* a hero do index so e clara a partir do ponto em que o retrato de fundo cede
+     para o layout classico: abaixo disso a hero e o proprio retrato escuro e o
+     botao tem de continuar na pele escura, senao o creme desaparece no branco */
+  @media (min-width: 761px) {
+    .hero:not(.c-hero) .pwb-open {
+      border-color: rgba(var(--rgb-deep), 0.2);
+      background: rgba(var(--rgb-accent), 0.07);
+      color: var(--deep-2);
+    }
+    .hero:not(.c-hero) .pwb-open .icon { color: var(--accent-deep); }
+    .hero:not(.c-hero) .pwb-open .pwb-open-d { color: var(--text-soft); }
+    .hero:not(.c-hero) .pwb-open:hover {
+      background: rgba(var(--rgb-accent), 0.12);
+      border-color: rgba(var(--rgb-accent), 0.55);
+    }
+    .hero:not(.c-hero) .hero-cta-note { text-align: left; }
+  }
+
+  .final-problem { margin-top: 20px; }
+  .final-problem .pwb-open { max-width: 470px; margin-inline: auto; }
+
+  /* ---------- o passo a passo ---------- */
+  .pwb {
+    position: fixed;
+    inset: auto 0 0 0;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    max-height: 92svh;
+    overflow: hidden;
+    background: var(--surface);
+    color: var(--deep-3);
+    border-radius: var(--r-card) var(--r-card) 0 0;
+    box-shadow: 0 -26px 60px -22px rgba(var(--rgb-deep-2), 0.55);
+    animation: pwbUp 0.28s var(--ease-out);
+  }
+  .pwb::backdrop {
+    background: rgba(var(--rgb-deep-2), 0.58);
+    backdrop-filter: blur(3px);
+  }
+  @keyframes pwbUp {
+    from { transform: translateY(16px); opacity: 0; }
+    to { transform: none; opacity: 1; }
+  }
+  .pwb-inner {
+    position: relative;
+    max-height: 92svh;
+    overflow-y: auto;
+    padding: 10px var(--gutter) calc(18px + env(safe-area-inset-bottom));
+  }
+  .pwb-grip {
+    display: block;
+    width: 42px;
+    height: 4px;
+    margin: 0 auto 14px;
+    border-radius: 4px;
+    background: rgba(var(--rgb-deep), 0.18);
+  }
+  .pwb-x {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--bg);
+    color: var(--deep-3);
+    cursor: pointer;
+  }
+  .pwb-x .icon { width: 15px; height: 15px; }
+  .pwb-kicker {
+    margin: 0;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent-deep);
+  }
+  .pwb-step {
+    margin: 4px 0 10px;
+    font-size: 0.76rem;
+    color: var(--text-soft);
+  }
+  .pwb-track {
+    height: 3px;
+    border-radius: 3px;
+    background: rgba(var(--rgb-deep), 0.1);
+    overflow: hidden;
+  }
+  .pwb-track i {
+    display: block;
+    height: 100%;
+    width: 20%;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--accent-deep), var(--accent));
+    transition: width var(--dur-mid) var(--ease-out);
+  }
+  .pwb-body { padding-top: 18px; }
+  .pwb-q {
+    margin: 0 0 14px;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--deep-2);
+  }
+  .pwb-q small {
+    display: block;
+    margin-top: 5px;
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--text-soft);
+  }
+  .pwb-opts {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+  .pwb-col { grid-template-columns: 1fr; }
+  .pwb-opt {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 50px;
+    padding: 11px 13px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--bg);
+    color: var(--deep-3);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color var(--dur-fast), background-color var(--dur-fast), color var(--dur-fast);
+  }
+  .pwb-opt:hover {
+    border-color: rgba(var(--rgb-accent), 0.55);
+    background: rgba(var(--rgb-accent), 0.06);
+  }
+  .pwb-pill { border-radius: var(--r-pill); justify-content: center; text-align: center; }
+  .pwb-card {
+    display: flex;
+    /* no aperto do celular o nome e a descricao cabem melhor empilhados do que
+       um de cada lado, brigando pela mesma linha */
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 3px;
+    min-height: 58px;
+    padding: 13px 15px;
+  }
+  .pwb-card-t { font-size: 0.95rem; font-weight: 700; color: var(--deep-2); }
+  .pwb-card-d {
+    font-size: 0.78rem;
+    font-weight: 500;
+    line-height: 1.45;
+    text-align: left;
+    color: var(--text-soft);
+  }
+  .pwb-pick.is-on {
+    border-color: var(--accent);
+    background: rgba(var(--rgb-accent), 0.1);
+    color: var(--accent-deep);
+  }
+  .pwb-box {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 21px;
+    height: 21px;
+    border: 1.5px solid rgba(var(--rgb-deep), 0.3);
+    border-radius: 6px;
+    background: var(--surface);
+  }
+  .pwb-pick.is-on .pwb-box {
+    border-color: var(--accent);
+    background: var(--accent);
+  }
+  .pwb-pick.is-on .pwb-box::after {
+    content: "";
+    width: 10px;
+    height: 6px;
+    border: 2px solid var(--on-accent);
+    border-top: 0;
+    border-right: 0;
+    margin-top: -2px;
+    transform: rotate(-45deg);
+  }
+  .pwb-go {
+    width: 100%;
+    min-height: 50px;
+    margin-top: 14px;
+    border: 0;
+    border-radius: var(--r-pill);
+    background: var(--accent-deep);
+    color: var(--on-accent);
+    font-size: 0.94rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .pwb-go[disabled] {
+    background: rgba(var(--rgb-deep), 0.12);
+    color: var(--text-soft);
+    cursor: not-allowed;
+  }
+  .pwb-prev {
+    padding: 14px;
+    border-radius: 16px;
+    background: linear-gradient(180deg, rgba(var(--rgb-accent), 0.09), rgba(var(--rgb-accent), 0.04));
+    border: 1px solid var(--line);
+  }
+  .pwb-bubble {
+    padding: 13px 15px;
+    border-radius: 14px 14px 4px 14px;
+    background: var(--surface);
+    box-shadow: 0 10px 24px -20px rgba(var(--rgb-deep-2), 0.9);
+    font-size: 0.86rem;
+    line-height: 1.62;
+    color: var(--deep-3);
+    overflow-wrap: anywhere;
+  }
+  .pwb-bubble b { color: var(--deep-2); }
+  .pwb-send {
+    width: 100%;
+    justify-content: center;
+    margin-top: 14px;
+  }
+  .pwb-fine {
+    margin: 11px 2px 0;
+    font-size: 0.76rem;
+    line-height: 1.5;
+    color: var(--text-soft);
+  }
+  .pwb-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+  .pwb-back {
+    border: 0;
+    background: none;
+    padding: 6px 0;
+    min-height: 38px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--accent-deep);
+    cursor: pointer;
+  }
+  .pwb-back[hidden] { display: none; }
+  .pwb-privacy {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.74rem;
+    color: var(--text-soft);
+  }
+  .pwb-privacy .icon { width: 14px; height: 14px; color: var(--accent-deep); }
+
+  @media (min-width: 720px) {
+    .hero-cta-note { margin-top: 16px; }
+    .pwb-opts { grid-template-columns: 1fr 1fr; }
+    /* em duas colunas nao sobra largura para o titulo e a descricao lado a lado */
+    .pwb-card { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 4px; }
+    .pwb-card-d { text-align: left; }
+    .pwb-open { width: auto; }
+    .pwb-open-hint { max-width: 46ch; }
+    .pwb {
+      inset: 0;
+      bottom: auto;
+      margin: auto;
+      width: min(540px, calc(100vw - 48px));
+      height: fit-content;
+      max-height: 86svh;
+      border-radius: var(--r-card);
+      box-shadow: 0 34px 80px -28px rgba(var(--rgb-deep-2), 0.65);
+    }
+    .pwb-inner { max-height: 86svh; padding: 24px 26px 22px; }
+    .pwb-grip { display: none; }
+    .pwb-x { top: 18px; right: 18px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pwb { animation: none; }
+    .pwb-track i { transition: none; }
+  }
+}

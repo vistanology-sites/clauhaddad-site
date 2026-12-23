@@ -1,0 +1,174 @@
+/* ============================================================
+   CLAUDETE HADDAD · PODOLOGIA — camada MOBILE do site completo
+   Uma URL so. No celular a pagina assume o ritmo da versao curta
+   (retrato de fundo na dobra inteira, texto no rodape, capitulos fundos
+   dobrados); no desktop nada aqui se aplica e o site classico segue igual.
+   ============================================================ */
+@layer mobile;
+
+@layer mobile {
+  @media (max-width: 760px) {
+    /* ---------- hero: ela e o fundo da dobra inteira ----------
+       o retrato vai de ponta a ponta e ate o ceu da dobra; o texto desce
+       para o terco onde o jaleque dissolve, entao nenhum frase cruza o rosto */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      min-height: 100svh;
+      padding: 0;
+      background: var(--deep-2);
+    }
+    .hero-inner {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      width: 100%;
+      /* .container nao tem padding, tem largura descontada: ao virar absoluto em
+         largura total o gutter desaparecia e a copia encostava na borda da tela */
+      padding-inline: var(--gutter);
+      padding-bottom: clamp(16px, 2.6svh, 30px);
+    }
+    .hero-stage { position: absolute; inset: 0; z-index: 0; height: auto; padding: 0; }
+    .hero-media { position: absolute; inset: 0; height: 100%; max-width: none; margin: 0; }
+    .hero-arch {
+      /* o parallax empurra a foto ate 42px para cima ou para baixo: a moldura
+         sangra 44px nos dois lados para nenhuma fresta abrir na dobra */
+      position: absolute;
+      inset: -44px 0;
+      aspect-ratio: auto;
+      height: auto;
+      border-radius: 0;
+      box-shadow: none;
+      background: none;
+    }
+    .hero-arch img {
+      object-position: 50% 15%;
+      /* o rodape do retrato desbota em branco: sobre o verde isso viria uma
+         mancha atras dos botoes. a mascara dissolve o corpo antes da faixa */
+      -webkit-mask-image: linear-gradient(180deg, #000 0 50%, rgba(0, 0, 0, 0.85) 62%, rgba(0, 0, 0, 0.35) 72%, transparent 80%);
+      mask-image: linear-gradient(180deg, #000 0 50%, rgba(0, 0, 0, 0.85) 62%, rgba(0, 0, 0, 0.35) 72%, transparent 80%);
+    }
+    .hero-scrim {
+      /* o degrau de tinta comeca na altura do queixo: acima o retrato fica limpo,
+         abaixo a faixa fecha em placa para o creme do titulo nao brigar com o jaleque */
+      background:
+        linear-gradient(180deg, rgba(var(--rgb-deep-2), 0.42) 0 6%, rgba(var(--rgb-deep-2), 0.12) 18%, transparent 34%,
+          rgba(var(--rgb-deep-2), 0.4) 48%, rgba(var(--rgb-deep-2), 0.8) 62%, rgba(var(--rgb-deep-2), 0.95) 76%, var(--deep-2) 88%),
+        linear-gradient(245deg, transparent 52%, rgba(var(--rgb-accent), 0.22));
+    }
+    .hero-copy {
+      display: block;
+      position: relative;
+      z-index: 3;
+      max-width: none;
+      margin: 0;
+      padding: 0;
+      background: none;
+      border-radius: 0;
+      text-align: left;
+      color: var(--bg);
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      justify-content: flex-start;
+      gap: 8px;
+      max-width: 100%;
+      margin-bottom: 0;
+      padding: 6px 12px;
+      border: 1px solid rgba(var(--rgb-bg), 0.18);
+      border-radius: var(--r-pill);
+      background: rgba(var(--rgb-deep-2), 0.5);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+      color: var(--accent-bright);
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      white-space: nowrap;
+    }
+    .hero-title {
+      font-size: clamp(2rem, 8.2vw, 2.7rem);
+      line-height: 1.04;
+      margin: 8px 0 12px;
+      text-align: left;
+      /* o balance do h1 encolhe a caixa para a linha mais longa e ela sai
+         centralizada da coluna: com largura propria as tres voltam ao mesmo eixo */
+      width: 100%;
+    }
+    .js .hero-title .line > span { transform: none; transition: none; }
+    .js .hero .hero-cta { opacity: 1; transform: none; transition: none; }
+    .hero-cta { gap: 8px 18px; justify-content: flex-start; }
+    .hero-cta .btn-lg { width: 100%; justify-content: center; }
+    .hero-cta-side { width: 100%; justify-content: flex-start; flex-wrap: wrap; gap: 9px; }
+    /* dois fios de sublinhado lado a lado leram como uma barra cortada no meio
+       da dobra: no escuro da hero cada link vira uma pilula fechada */
+    .hero-cta .btn-ghost {
+      min-height: 44px;
+      padding: 9px 15px;
+      border: 1px solid rgba(var(--rgb-bg), 0.28);
+      border-radius: var(--r-pill);
+      background: rgba(var(--rgb-deep-2), 0.34);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      font-size: 0.86rem;
+      color: rgba(var(--rgb-bg), 0.9);
+    }
+    .hero-cta .btn-ghost:hover {
+      gap: 12px;
+      color: var(--accent-bright);
+      border-color: rgba(var(--rgb-accent-bright), 0.6);
+      background: rgba(var(--rgb-deep-2), 0.5);
+    }
+    .hero-cta-note { margin-top: 10px; }
+    .hero-trust {
+      justify-content: flex-start;
+      width: 100%;
+      margin-top: 12px;
+      padding-top: 0;
+      border-top: 0;
+      font-size: 0.72rem;
+    }
+
+  }
+  @media (max-width: 360px) {
+    .hero { min-height: max(100svh, 600px); }
+    .hero-cta-side { gap: 8px; }
+    .hero-cta .btn-ghost { padding-inline: 12px; }
+  }
+  @media (orientation: landscape) and (max-height: 510px) and (pointer: coarse) {
+    .hero {
+      display: block;
+      min-height: 100svh;
+      padding: calc(var(--header-h) + 20px) 0 28px;
+      background: var(--deep-2);
+    }
+    .hero-inner {
+      position: relative;
+      inset: auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      align-items: center;
+      gap: 20px;
+      width: min(var(--cw), 100% - (var(--gutter) * 2));
+      min-height: 0;
+      padding: 0;
+    }
+    .hero-copy { display: block; margin: 0; padding: 0; color: var(--bg); text-align: left; }
+    .hero-copy .sprig { display: none; }
+    .hero-eyebrow { justify-content: flex-start; }
+    .hero-title { color: var(--bg); font-size: clamp(2rem, 4.7vw, 3.3rem); }
+    .hero-title .line:nth-child(n+2), .hero-title .line:nth-child(n+2) > span { display: inline; }
+    .hero-stage { position: relative; inset: auto; align-self: stretch; height: auto; min-height: 280px; }
+    .hero-media { position: absolute; inset: 0; height: 100%; max-width: none; margin: 0; }
+    .hero-arch { position: absolute; inset: 0; height: auto; border-radius: var(--r-lg); }
+    .hero-arch img { object-position: center 35%; mask-image: none; }
+    .hero-plate, .hero-marquee, .hero-vertical, .hero .scroll-cue { display: none; }
+    .hero-cta .btn-lg { width: auto; }
+    .hero-cta { justify-content: flex-start; }
+    .hero-cta-side { justify-content: flex-start; }
+    .hero-cta .btn-ghost, .hero-trust { color: var(--bg); }
+  }
+}

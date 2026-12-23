@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Trocar pelo domínio real quando o site for publicado
+Sitemap: https://vistanology.github.io/vistanology-pages/sitemap.xml

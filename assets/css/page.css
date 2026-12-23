@@ -1,0 +1,63 @@
+/* ============================================================
+   CLAUDETE HADDAD · PODOLOGIA — espera por acao
+   ============================================================ */
+@layer page;
+
+@layer page {
+  html.nav-loading::after {
+    content: "";
+    position: fixed;
+    z-index: calc(var(--z-veil) + 1);
+    inset: 0 0 auto;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-bright), var(--accent));
+    transform-origin: left;
+    animation: navigation-progress 1.8s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+    pointer-events: none;
+  }
+  @keyframes navigation-progress {
+    from { transform: scaleX(0.08); opacity: 0; }
+    to { transform: scaleX(0.9); opacity: 1; }
+  }
+  :where(a, button)[aria-busy] { cursor: progress; }
+  :where(a, button)[aria-busy]:not(.video-cover, .lb-nav) { position: relative; }
+
+  .action-indicator {
+    position: absolute;
+    z-index: 1;
+    top: -0.25em;
+    right: -0.25em;
+    width: 1.15em;
+    height: 1.15em;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: action-appear 0.15s ease-out 0.12s both, action-spin 0.75s linear infinite;
+    pointer-events: none;
+  }
+  .video-cover[aria-busy] .video-play svg { visibility: hidden; }
+  .video-cover > .action-indicator {
+    top: calc(50% - 12px);
+    right: calc(50% - 12px);
+    width: 24px;
+    height: 24px;
+    color: var(--bg);
+  }
+  .lb-nav > .action-indicator { top: 5px; right: 5px; font-size: 0.75rem; }
+
+  .action-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  @keyframes action-appear { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes action-spin { to { transform: rotate(360deg); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .action-indicator { animation: action-appear 0s 0.12s both; }
+    html.nav-loading::after { animation: action-appear 0s 0.12s both; }
+  }
+}

@@ -1,0 +1,439 @@
+/* ============================================================
+   CLAUDETE HADDAD · PODOLOGIA — responsivo
+   Camada 6/6 · do 2560 ao 360, sem overflow horizontal
+   ============================================================ */
+
+@layer responsive {
+  /* ---------- telas largas: aproveitar resolução ---------- */
+  @media (min-width: 900px) {
+    .pick-head { grid-template-columns: minmax(0, 1.55fr) minmax(230px, 0.45fr); align-items: end; }
+  }
+  @media (min-width: 1280px) {
+    .chapter-rail { display: flex; }
+    .hero-media { max-width: 520px; }
+    .aud-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .pick-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .trust-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  @media (min-width: 900px) and (max-width: 1279px) {
+    .pick-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1440px) {
+    :root { --cw: 1360px; --gutter: clamp(40px, 3.4vw, 84px); }
+    .hero { --marquee-h: 64px; }
+    .hero-media { max-width: 568px; }
+    .hero-title { font-size: clamp(4.4rem, 2.4rem + 3.4vw, 6.9rem); }
+    .gallery-item.g-p { width: 330px; }
+    .gallery-item.g-s { width: 444px; }
+    .gallery-item.g-l { width: 660px; }
+    .footer-top { grid-template-columns: 1.6fr minmax(150px, 0.7fr) minmax(250px, 1.1fr); }
+  }
+  @media (min-width: 1700px) {
+    :root { --cw: 1460px; --sec-pad: clamp(140px, 8.4vw, 200px); }
+    .hero-inner { grid-template-columns: 1.02fr 0.98fr; gap: 84px; }
+    .hero-media { max-width: 600px; }
+    .hero-copy { max-width: 680px; }
+    .gallery-item.g-p { width: 356px; }
+    .gallery-item.g-s { width: 480px; }
+    .gallery-item.g-l { width: 720px; }
+    .treatment-preview { width: 240px; }
+  }
+  @media (min-width: 2000px) {
+    :root { --cw: 1600px; --sec-pad: 210px; }
+    .hero-media { max-width: 680px; }
+    .hero-title { font-size: 7.4rem; }
+    .hero-inner { gap: 120px; }
+    .signs-grid { gap: 20px; }
+    .aud-grid { gap: 16px; }
+  }
+
+  /* ---------- tablet largo / notebook ---------- */
+  @media (max-width: 1279px) {
+    /* na pila vertical a Clau vem antes do texto: ela e a primeira dobra, nao um apendice */
+    .hero { align-items: start; }
+    .hero-inner { grid-template-columns: 1fr; gap: clamp(20px, 2.4vw, 34px); }
+    .hero-stage { order: -1; width: min(100%, 520px); margin-inline: auto; padding: 0; }
+    .hero-media { width: 100%; max-width: none; }
+    .hero-arch { aspect-ratio: auto; height: clamp(300px, 40svh, 480px); }
+    /* na pila vertical o que decide vem antes do paragrafo:
+       quem (placa) - o que (titulo) - como (CTA); a explicacao desce */
+    .hero-copy { display: grid; justify-items: center; }
+    .hero-eyebrow { grid-row: 1; }
+    .hero-title { grid-row: 2; }
+    .hero-cta { grid-row: 3; }
+    .hero-sub { grid-row: 4; margin: 22px 0 0; }
+    .hero-trust { grid-row: 5; }
+    .hero-copy { max-width: 720px; margin-inline: auto; text-align: center; }
+    .hero-eyebrow { justify-content: center; }
+    .sprig-hero { margin-inline: auto; }
+    .hero-cta { justify-content: center; }
+    .hero-trust { justify-content: center; }
+    .hero .scroll-cue { left: 50%; transform: translateX(-50%); justify-items: center; }
+    .split { grid-template-columns: 1fr; }
+    .split-sticky { position: static; }
+    .session-real { grid-template-columns: 1fr; }
+    .session-real-media .video-shell { width: min(100%, 420px); }
+    .session-real-media { display: grid; justify-items: center; }
+    .session-real-copy { max-width: 620px; margin-inline: auto; }
+    .footer-top { grid-template-columns: 1.4fr 1fr 1fr; }
+    .footer-info { grid-column: 1 / -1; }
+    .footer-info .footer-line { max-width: 60ch; }
+  }
+
+  @media (max-width: 1100px) {
+    .main-nav ul { gap: 16px; }
+    .main-nav a { font-size: 0.85rem; }
+  }
+
+  /* ---------- tablet ---------- */
+  @media (max-width: 900px) {
+    .main-nav, .header-cta { display: none; }
+    .menu-toggle { display: flex; }
+    .tech-grid, .safety-grid, .procedure-grid, .about-grid, .location-grid { gap: 36px; }
+    .foot-shell { grid-template-columns: 1fr; gap: 26px; }
+    .foot-controls { grid-column: 1 / -1; }
+    .foot-readout { grid-column: 1 / -1; grid-row: auto; }
+    .foot-stage { min-height: clamp(360px, 78vw, 520px); }
+    .steps::before { left: 25px; }
+    .steps::after { left: 25px; }
+    .folio-track { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .folio-item:nth-child(even) { transform: translateY(14px); }
+    .about-echo { width: clamp(112px, 32%, 160px); }
+    .film-tab { padding: 9px 12px; }
+    .film-tab-name { font-size: 0.94rem; }
+  }
+
+  @media (max-width: 760px) {
+    :root { --header-h: calc(72px + env(safe-area-inset-top)); --sec-pad: clamp(52px, 14vw, 92px); }
+    .intro { display: none; }
+    .site-header { padding-top: calc(14px + env(safe-area-inset-top)); }
+    /* header compacto no scroll: a marca encolhe, o conteudo ganha o topo */
+    .site-header.scrolled { padding: calc(5px + env(safe-area-inset-top)) 0 5px; }
+    .site-header.scrolled .brand-mark,
+    .site-header.scrolled .brand-face { width: 34px; height: 34px; }
+    .site-header.scrolled .brand-text { font-size: 0.78rem; }
+    .hero { padding-top: 0; --marquee-h: 50px; }
+    .hero-vertical { display: none; }
+    .hero .scroll-cue { display: none; }
+
+    /* hero do celular: a foto e a cena, nao uma tarjeta colada no texto.
+       ela entra pela parte de cima e dissolve no verde escuro da propria dobra,
+       onde a decisao (titulo + whatsapp) pousa sem brigar com o rosto */
+    .hero {
+      align-items: stretch;
+      padding-top: 0;
+      padding-bottom: 0;
+      background: linear-gradient(180deg, var(--deep-2) 0 46%, var(--deep));
+    }
+    .hero-bg .glow { opacity: 0.5; }
+    .hero-marquee { display: none; }
+    .hero-inner {
+      grid-template-columns: 1fr;
+      align-content: end;
+      gap: 0;
+      padding-bottom: clamp(14px, 3.2svh, 28px);
+    }
+    .hero-stage {
+      position: absolute;
+      top: 0;
+      left: calc(-1 * var(--gutter));
+      right: calc(-1 * var(--gutter));
+      height: clamp(360px, 72svh, 660px);
+      order: 0;
+      width: auto;
+      margin: 0;
+      padding: 0;
+    }
+    .hero-media { position: absolute; inset: 0; width: 100%; max-width: none; margin: 0; }
+    .hero-arch { height: 100%; border-radius: 0; box-shadow: none; background: none; }
+    /* a dissolucao ja esta nos pixels da foto (alpha no rodape): so ancora pelo topo
+       para o rosto e o jaleque bordado entrarem na dobra */
+    .hero-arch img { object-position: 50% 0; }
+    /* o veu do topo segura navbar; o do meio cobre a coluna de texto, que cai
+       sobre o jaleque claro da foto (a mascara alpha dela so comeca a abrir em
+       ~75% da altura, e o kicker esta em 66%) */
+    .hero-scrim {
+      background: linear-gradient(180deg,
+        rgba(var(--rgb-deep-2), 0.42) 0 8%,
+        rgba(var(--rgb-deep-2), 0.1) 26%,
+        rgba(var(--rgb-deep-2), 0.45) 52%,
+        rgba(var(--rgb-deep-2), 0.78) 66%,
+        rgba(var(--rgb-deep-2), 0.9) 80%,
+        rgba(var(--rgb-deep-2), 0.96) 94%);
+    }
+    /* a foto sobe atras da navbar: um veu do fundo mantem marca e menu legiveis */
+    .site-header:not(.scrolled)::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg,
+        rgba(var(--rgb-deep-2), 0.7) 0 40%,
+        rgba(var(--rgb-deep-2), 0.24) 78%,
+        transparent);
+      pointer-events: none;
+    }
+    .site-header .header-inner { position: relative; z-index: 1; }
+    .site-header:not(.scrolled) .brand-text strong { color: var(--bg); }
+    .site-header:not(.scrolled) .brand-text small { color: var(--accent-bright); }
+    .site-header:not(.scrolled) .brand-face { box-shadow: 0 0 0 1px rgba(var(--rgb-bg), 0.4), 0 8px 18px -10px rgba(var(--rgb-deep-2), 0.8); }
+    .site-header:not(.scrolled) .menu-toggle { background: rgba(var(--rgb-deep-2), 0.42); border-color: rgba(var(--rgb-bg), 0.34); }
+    .site-header:not(.scrolled) .menu-toggle span { background: var(--bg); }
+    /* sobre o verde escuro: creme em vez de tinta, e nada de paragrafo longo na primeira dobra */
+    .hero-copy {
+      position: relative;
+      z-index: 3;
+      display: grid;
+      justify-items: center;
+      max-width: none;
+      margin: 0;
+      padding-inline: var(--gutter);
+      text-align: center;
+      color: var(--bg);
+    }
+    .sprig-hero { display: none; }
+    .hero-eyebrow {
+      color: rgba(var(--rgb-bg), 0.95);
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      gap: 10px;
+    }
+    /* a placa repete a navbar (foto + nome): some para deixar a foto respirar */
+    .hero-plate { display: none; }
+    .hero-title { font-size: clamp(2.5rem, 10.4vw, 3.4rem); margin: 10px 0 20px; color: var(--bg); }
+    .hero-title em { color: var(--accent-bright); }
+    .hero-sub { display: none; }
+    .hero-cta { gap: 14px 18px; }
+    .hero-cta-side { justify-content: center; flex-wrap: nowrap; gap: 6px 18px; }
+    .hero-cta .btn-ghost { color: rgba(var(--rgb-bg), 0.9); border-bottom-color: rgba(var(--rgb-bg), 0.34); }
+    .hero-cta .btn-ghost:hover { color: var(--accent-bright); }
+    .hero-trust { margin-top: 22px; padding-top: 18px; border-top-color: rgba(var(--rgb-bg), 0.2); }
+    .hero-trust li { color: rgba(var(--rgb-bg), 0.72); }
+    /* a ilustracao das maos se repete com o video real logo abaixo da lista */
+    .session-media { display: none; }
+    .video-shell { aspect-ratio: 4 / 5; max-height: 62vh; }
+    .final-cta { padding: clamp(90px, 18vw, 140px) 0; }
+    .marquee-track { gap: 24px; }
+    .marquee-track span { font-size: 0.98rem; }
+    .chapter-rail { display: none; }
+
+    /* separadores: no celular cada bloco ganha linha propria para o olho respirar */
+    .section-head { padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+    .safety-list { gap: 0; }
+    .safety-list li + li { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+    .location-facts { gap: 0; }
+    .location-facts li + li { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
+  }
+
+  /* ---------- celular ---------- */
+  @media (max-width: 760px) {
+    /* link de texto tambem e alvo de toque: 44px sem virar botao */
+    .text-cta { min-height: 44px; }
+    .link-inline { display: inline-flex; align-items: center; min-height: 44px; }
+  }
+  @media (max-width: 640px) {
+    .aud-grid { grid-template-columns: 1fr; }
+    .btn-lg { padding: 15px 26px; font-size: 0.95rem; }
+    .btn-xl { padding: 17px 28px; font-size: 0.98rem; width: 100%; }
+    .treatment-preview { display: none; }
+    .folio-track {
+      display: flex;
+      gap: 16px;
+      margin-inline: calc(-1 * var(--gutter));
+      padding-inline: var(--gutter);
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+    .folio-track::-webkit-scrollbar { display: none; }
+    .folio-item { flex: 0 0 62%; scroll-snap-align: center; }
+    .folio-item:nth-child(even) { transform: none; }
+    .about-echo { right: 8px; bottom: 30px; }
+    .folio-btn .flag { font-size: 0.74rem; padding: 4px 9px; letter-spacing: 0.08em; }
+    .folio-btn .flag + .flag { top: 40px; }
+    .steps::before { display: none; }
+    .steps::after { display: none; }
+    .step + .step { margin-top: 15px; padding-top: 15px; border-top: 1px solid var(--line); }
+    .foot-orbit { width: min(86%, 330px); }
+    .foot-readout { padding: 22px 20px; }
+    .step { grid-template-columns: 44px 1fr; gap: 14px; }
+    .step-mark { width: 42px; height: 42px; font-size: 0.95rem; }
+    .home-cols { grid-template-columns: 1fr; gap: 14px; }
+    .home-card ul { gap: 8px; }
+    .gallery-arrows { justify-content: flex-start; }
+    .gallery-track { gap: 16px; }
+    .gallery-item.g-p { width: 258px; }
+    .gallery-item.g-s { width: 300px; }
+    .gallery-item.g-l { width: 330px; }
+    .g-l .gallery-btn img, .g-s .gallery-btn img { aspect-ratio: 3 / 4; }
+    .gallery-btn .gallery-zoom { opacity: 1; transform: none; }
+    .map-card iframe { height: 280px; }
+    /* rodape de uma tela: marca em cima, navegar em duas colunas, atendimento logo abaixo */
+    .footer-top { grid-template-columns: 1fr; gap: 22px; }
+    .site-footer { padding-bottom: calc(22px + env(safe-area-inset-bottom)); }
+    .footer-top > * + * { padding-top: 18px; border-top: 1px solid rgba(var(--rgb-tint), 0.14); }
+    .footer-col ul { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 14px; row-gap: 0; }
+    .footer-brand { grid-column: auto; }
+    .footer-bottom { gap: 2px 14px; }
+    .lightbox { height: 100dvh; }
+    .lb-stage {
+      padding: calc(64px + env(safe-area-inset-top)) 12px calc(72px + env(safe-area-inset-bottom));
+      gap: 12px;
+    }
+    .lb-prev, .lb-next {
+      top: auto;
+      bottom: calc(10px + env(safe-area-inset-bottom));
+      transform: none;
+    }
+    .lb-prev { left: 12px; }
+    .lb-next { right: 12px; }
+    .lb-close { top: calc(12px + env(safe-area-inset-top)); right: 12px; width: 44px; height: 44px; }
+
+    /* bottom sheet: a altura do documento nao, uma janela central apertada.
+       svh (e nao dvh) porque a barra do Safari muda de tamanho ao rolar e
+       um dialog que acompanha isso da pulo na primeira linha do texto */
+    .modal {
+      width: 100%;
+      max-width: none;
+      max-height: 92svh;
+      margin: auto 0 0;
+      border-radius: var(--r-lg) var(--r-lg) 0 0;
+    }
+    .modal.is-full { max-height: 100svh; border-radius: 0; }
+    .modal[open] { animation: sheetUp 0.34s var(--ease-out); }
+    .modal-head { padding: 18px var(--gutter) 14px; }
+    .modal.is-full .modal-head { padding-top: calc(18px + env(safe-area-inset-top)); }
+    .modal-scroll {
+      padding: 22px var(--gutter) calc(26px + env(safe-area-inset-bottom));
+      -webkit-overflow-scrolling: touch;
+    }
+    .modal-foot { padding: 14px var(--gutter) calc(16px + env(safe-area-inset-bottom)); }
+    .modal-title { font-size: 1.55rem; }
+    .modal-media img { max-height: 190px; }
+    .modal-media-real img { max-height: min(42svh, 250px); }
+  }
+  @media (orientation: landscape) and (max-height: 510px) and (pointer: coarse) {
+    :root { --gutter: max(22px, env(safe-area-inset-left), env(safe-area-inset-right)); }
+    .intro { display: none; }
+    .site-header { padding-block: 5px; }
+  }
+
+  /* ---------- corpo legivel no celular ----------
+         de 16 a 17px onde se le; rotulos, flags e contadores ficam pequenos de proposito */
+  @media (max-width: 760px) {
+    .safety-list p, .location-facts p, .home-note, .signs-foot,
+    .modal-sub, .modal-note, .notice, .map-fallback, .footer-info .footer-line,
+    .folio-head p, .aud-desc, .faq-a p {
+      font-size: clamp(1rem, 0.95rem + 0.6vw, 1.06rem);
+    }
+  }
+
+  @media (max-width: 400px) {
+    :root { --gutter: 18px; }
+    .hero-title { font-size: clamp(2.5rem, 10.6vw, 3.2rem); }
+    .hero-cta { gap: 12px; }
+    .hero-cta .btn-lg { width: 100%; }
+    .hero-cta .btn-ghost { width: auto; justify-content: center; }
+    /* rotulo de botao nao quebra: se nao couberem lado a lado, a dupla desce inteira */
+    .hero-cta-side { flex-wrap: wrap; gap: 10px 14px; }
+    .hero-cta-side .btn-ghost { white-space: nowrap; }
+    /* em duas colunas apertadas o rotulo do cartao encolhe e a saida "nao sei" fecha em linha cheia */
+    .pick-card-go { font-size: 0.72rem; letter-spacing: 0.1em; gap: 5px; }
+    .hero-trust { gap: 8px 16px; }
+    .section-head { gap: 14px; }
+    .pull-quote { font-size: 1.42rem; padding: 14px 16px 14px 18px; }
+    .g-arrow { width: 42px; height: 42px; }
+    .gallery-item.g-p, .gallery-item.g-s, .gallery-item.g-l { width: 82vw; }
+    .final-inner h2 { font-size: 2rem; }
+  }
+
+  @media (max-width: 360px) {
+    .hero-eyebrow { white-space: nowrap; font-size: 0.74rem; letter-spacing: 0.16em; }
+    .hero-title { font-size: clamp(2.3rem, 10.4vw, 2.9rem); }
+    .hero-cta .btn-lg { font-size: 0.9rem; padding: 14px 16px; white-space: nowrap; }
+    .hero-cta .btn-ghost { font-size: 0.82rem; }
+    /* duas colunas ainda cabem em 320, mas o cartao precisa respirar menos */
+    .pick-grid { gap: 9px; }
+    .pick-card { min-height: 156px; padding: 13px; gap: 10px; }
+    .pick-card-go .icon { width: 12px; height: 12px; }
+  }
+
+  /* ---------- telas baixas (notebooks compactos, paisagem) ---------- */
+  @media (max-height: 880px) and (min-width: 761px) {
+    .hero { min-height: auto; padding-top: calc(var(--header-h) + 30px); }
+    /* em paisagem nao ha altura para empilhar: volta as duas colunas e a Clau fica na primeira dobra */
+    .hero-inner { grid-template-columns: 1.04fr 0.96fr; gap: 44px; align-items: start; min-height: 0; }
+    .hero-stage { order: 0; width: auto; max-width: none; margin-inline: 0; }
+    .hero-copy { display: block; max-width: 620px; margin-inline: 0; text-align: left; }
+    .hero-eyebrow { justify-content: flex-start; }
+    .hero-cta { justify-content: flex-start; }
+    .hero-trust { justify-content: flex-start; }
+    .sprig-hero { margin-inline: 0; }
+    .hero-title { font-size: clamp(2.8rem, 1.6rem + 3vw, 4.4rem); }
+    .hero-sub { margin-bottom: 22px; }
+    .hero-media { max-width: 400px; }
+    .hero-arch { aspect-ratio: auto; height: clamp(340px, 56svh, 520px); }
+    .hero .scroll-cue { display: none; }
+    .video-shell { max-height: 68vh; }
+  }
+
+  /* janelas muito baixas: o que decide sobe, a explicacao cede altura */
+  @media (max-height: 700px) and (min-width: 761px) {
+    .hero { padding-top: calc(var(--header-h) + 14px); }
+    .hero-title { font-size: clamp(2.1rem, 1.4rem + 2.1vw, 3.1rem); }
+    .hero-sub { font-size: 0.98rem; margin-bottom: 18px; }
+    .hero-arch { height: clamp(280px, 48svh, 400px); }
+  }
+
+  /* ---------- contraste / foco ---------- */
+  @media (prefers-contrast: more) {
+    .aud-card, .home-card { border-color: var(--deep-3); }
+    .lead, p { color: var(--text); }
+  }
+
+  /* ---------- leitura no celular: a serifa de vitrine e fina demais em 17px ---------- */
+  @media (max-width: 760px) {
+    /* os titulos que sao item de lista viram texto de interface: em 17px o
+       hairline da Instrument Serif desaparece no retina 1x do android */
+    .faq-q,
+    .sign-t,
+    .pick-card-t,
+    .aud-name,
+    .trust-t,
+    .safety-list h3,
+    .home-card h3,
+    .foot-read-title,
+    .folio-head h3 {
+      font-family: var(--font-body);
+      font-weight: 600;
+      letter-spacing: -0.012em;
+      line-height: 1.3;
+      color: var(--deep-2);
+    }
+    .faq-q { font-size: 1.02rem; }
+    .sign-t { font-size: 1.06rem; }
+    .pick-card-t { font-size: 0.98rem; }
+    .aud-name { font-size: 1rem; }
+    .trust-t { font-size: 1.1rem; }
+    .safety-list h3 { font-size: 1rem; }
+    .home-card h3 { font-size: 1.12rem; }
+    .foot-read-title { font-size: 1.16rem; }
+    .folio-head h3 { font-size: 1.1rem; }
+    /* o rotulo da hero pousa sobre a foto dela: sem sombra ele desaparece no
+       jaleco estampado */
+    .hero-eyebrow { text-shadow: 0 1px 12px rgba(var(--rgb-deep-2), 0.75); }
+    .hero-title { text-shadow: 0 2px 22px rgba(var(--rgb-deep-2), 0.55); }
+    /* a polaroid em cima da placa corta "Praia Grande" e nao tem espaco sobrando */
+    .about-echo { display: none; }
+    .film-tab-dur { color: rgba(var(--rgb-bg), 0.78); }
+    .film-tab-no { font-size: 0.78rem; }
+    /* o palco tem altura minima de vitrine: no celular ela vira faixa vazia
+       acima do modelo */
+    .foot-stage { min-height: auto; padding: 0 8px; }
+    /* alvo de toque: seta da galeria e links do rodape */
+    .g-arrow { width: 44px; height: 44px; }
+    .footer-col a,
+    .footer-top-link,
+    .footer-social a { min-height: 44px; display: inline-flex; align-items: center; }
+    .footer-col h3 { font-size: 0.84rem; }
+  }
+}

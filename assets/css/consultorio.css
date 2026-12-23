@@ -1,0 +1,125 @@
+/* Leitura das seções do consultório */
+.procedure-side .lead { margin: 0; }
+.procedure-side .notice { margin-top: 22px; }
+.procedure-side .procedure-meta { margin: 22px 0; }
+.foot-read-actions { justify-content: center; gap: 12px 20px; }
+.foot-read-actions .text-cta { justify-content: center; min-height: 44px; }
+.modal-map-context { padding: 18px 20px; margin-bottom: 22px; border: 1px solid var(--line); border-radius: 18px; background: var(--bg-alt); }
+.modal-map-context .modal-kicker { margin: 0 0 8px; }
+.modal-map-context h3 { font-size: 1.25rem; line-height: 1.3; margin-bottom: 8px; }
+.modal-map-context p:last-child { line-height: 1.6; }
+
+/* Cartões de atendimento com leitura horizontal e contraste consistente */
+.trust-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.trust-card {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  grid-template-rows: auto auto auto;
+  gap: 7px 16px;
+  align-content: start;
+  padding: clamp(18px, 2.2vw, 28px);
+  border-radius: 20px;
+  background: #302742;
+  border: 1px solid #514563;
+  box-shadow: none;
+}
+.trust-card:hover, .trust-card:focus-visible { background: #392e4c; border-color: #ad94ca; }
+.trust-card::after { display: none; }
+.trust-ic { grid-row: 1 / 4; width: 46px; height: 46px; background: #49395d; border: 1px solid #78628d; color: #e4cffb; }
+.trust-t, .trust-d, .trust-go { grid-column: 2; }
+.trust-t { color: #fff8ff; text-wrap: initial; font-family: var(--font-body, inherit); font-size: 1.15rem; font-weight: 700; }
+.trust-d { color: #e1d6eb; opacity: 1; font-size: 0.97rem; line-height: 1.55; }
+.trust-go { color: #e5caff; text-transform: none; letter-spacing: normal; font-size: 0.9rem; border-color: #514563; justify-content: space-between; padding-top: 10px; }
+
+/* Sequência visual do protocolo */
+.safety-grid { align-items: start; }
+.safety-list { counter-reset: protocolo; gap: 10px; margin: 24px 0; }
+.safety-list li, .safety-list li + li {
+  counter-increment: protocolo;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
+  margin: 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.72);
+}
+.safety-list li::before { content: counter(protocolo, decimal-leading-zero); display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: #eee4fa; color: #50336d; font-weight: 700; font-size: 0.85rem; }
+.safety-list li > .icon { display: none; }
+.safety-list h3 { font-size: 1.06rem; margin: 0 0 5px; line-height: 1.3; }
+.safety-list p { font-size: 0.95rem; line-height: 1.55; color: var(--text-soft); }
+.safety-media { position: sticky; top: 100px; }
+.safety-media figcaption { line-height: 1.5; }
+.safety-copy > .text-cta { min-height: 46px; }
+.safety-copy > .text-cta { display: flex; width: fit-content; max-width: 100%; margin-inline: auto; justify-content: center; text-align: center; }
+@media (max-width: 760px) {
+  .trust-grid { grid-template-columns: 1fr; gap: 10px; }
+  .trust-card { grid-template-columns: 38px minmax(0, 1fr); gap: 6px 12px; padding: 16px; }
+  .trust-ic { width: 38px; height: 38px; }
+  .trust-t { font-size: 1.06rem; }
+  .trust-d { font-size: 0.92rem; }
+  .trust-go { font-size: 0.86rem; }
+  .safety-list li, .safety-list li + li { padding: 13px; gap: 10px; grid-template-columns: 34px minmax(0, 1fr); }
+  .safety-list li::before { width: 34px; height: 34px; border-radius: 10px; }
+  .safety-list p { font-size: 0.92rem; }
+  .safety-media { position: static; }
+  .foot-read-actions { flex-direction: column; align-items: stretch; }
+  .foot-read-actions > * { width: 100%; justify-content: center; text-align: center; }
+}
+
+/* Cabeçalhos e ações no celular */
+@media (max-width: 760px) {
+  :root[data-tema="lilas"] main > section[id][data-cap]::before { display: none; }
+  .hero:not(.c-hero) .hero-copy { display: grid; justify-items: center; text-align: center; }
+  .hero:not(.c-hero) .hero-title { text-align: center; width: 100%; }
+  .hero:not(.c-hero) .hero-eyebrow, .hero:not(.c-hero) .hero-cta,
+  .hero:not(.c-hero) .hero-cta-side, .hero:not(.c-hero) .hero-trust { justify-content: center; }
+  .hero:not(.c-hero) .hero-cta-note { width: 100%; }
+  .hero:not(.c-hero) .hero-trust { margin-top: 10px; }
+  .about { padding-top: 32px; }
+  .about-grid { gap: 20px; }
+  .about-plate { justify-content: center; }
+  .about-copy > .eyebrow { justify-content: center; }
+  .about-copy > .eyebrow, .about-copy > h2 { text-align: center; }
+  .about-actions { flex-direction: column; align-items: center; gap: 8px; }
+  .about-actions .text-cta { justify-content: center; width: 100%; }
+  .trust-links { display: grid; gap: 4px; }
+  .trust-links .text-cta { justify-content: center; text-align: center; }
+  .pick-head { display: grid; gap: 14px; text-align: center; }
+  .pick-head .eyebrow, .audience .section-head .eyebrow { justify-content: center; }
+  .pick-note { justify-content: center; text-align: left; border: 1px solid var(--line); border-radius: 12px; }
+  .pick-grid { grid-template-columns: 1fr; gap: 9px; margin-top: 20px; }
+  .pick-card {
+    grid-template-columns: 40px minmax(0, 1fr) 20px;
+    grid-template-rows: auto;
+    align-items: center;
+    min-height: 66px;
+    padding: 12px 14px;
+    gap: 12px;
+  }
+  .pick-card::after { display: none; }
+  .pick-card-t { font-family: inherit; font-weight: 650; font-size: 1rem; text-wrap: initial; letter-spacing: normal; }
+  .pick-card-go { font-size: 0; gap: 0; justify-content: center; }
+  .pick-card-go .icon { width: 18px; height: 18px; }
+  .pick-foot { gap: 6px; padding-top: 16px; margin-top: 18px; }
+  .audience .section-head { text-align: center; }
+  .aud-grid { grid-template-columns: 1fr; gap: 10px; margin-top: 20px; }
+  .aud-card {
+    grid-template-columns: 40px minmax(0, 1fr) 16px;
+    grid-template-rows: auto auto;
+    grid-template-areas: "icon title arrow" "icon desc arrow";
+    gap: 5px 12px;
+    padding: 15px;
+  }
+  .aud-ic { grid-area: icon; align-self: center; }
+  .aud-name { grid-area: title; font-family: inherit; font-weight: 700; font-size: 1.06rem; letter-spacing: normal; }
+  .aud-desc { grid-area: desc; font-size: 0.94rem; }
+  .aud-card::after {
+    content: "›"; position: static; grid-area: arrow; align-self: center;
+    width: auto; height: auto; border: 0; opacity: 1; transform: none;
+    color: var(--accent-deep); font-size: 1.5rem;
+  }
+  .site-header.scrolled { background: #f4edf4; }
+}

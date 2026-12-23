@@ -1,0 +1,863 @@
+/* ============================================================
+   CLAUDETE HADDAD · PODOLOGIA — signature
+   Camada final (depois de responsive e temas). Existe porque o
+   lilas puro sobre branco virava "clinica generica": aqui a pagina
+   ganha osso quente, lilas de verdade e o ouro champanhe que a
+   cliente pediu, em camadas que se veem do inicio ao fim do scroll.
+   Regra desta folha: so reescreve superficie, nunca estrutura.
+   ============================================================ */
+
+@layer signature;
+
+@layer signature {
+  /* ------------------------------------------------------------
+     1. PALETA — osso quente + lilas em tres profundidades + ouro
+     ------------------------------------------------------------ */
+  :root[data-tema="lilas"] {
+    --bone: #f7f1e8;
+    --bone-2: #efe6d9;
+    --lilac-1: #efe3f6;
+    --lilac-2: #e3cfee;
+    --lilac-3: #d3b6e3;
+    --gold: #b0843c;
+    --gold-soft: #e0c184;
+    --gold-line: rgba(176, 132, 60, 0.34);
+    /* pares rgb p/ montar rgba() sobre o fundo escuro do rodape */
+    --rgb-gold-soft: 224, 193, 132;
+    --rgb-lilac-1: 239, 227, 246;
+
+    /* o fundo do site deixa de ser branco: e osso com respiracao lilas */
+    --bg: #f8f4f6;
+    --bg-alt: #f2e9f3;
+    --tint: #eaddf1;
+    --tint-deep: #d8c1e6;
+    --surface: #fffdfa;
+  }
+
+  /* ------------------------------------------------------------
+     2. PELES DE SECAO
+     ------------------------------------------------------------ */
+  .section-bone,
+  .section-lilac {
+    --card-bg: var(--surface);
+    background-color: var(--bone);
+    color: var(--text);
+  }
+
+  .section-bone {
+    background-image:
+      radial-gradient(120% 78% at 88% -12%, rgba(var(--rgb-accent), 0.16) 0%, transparent 58%),
+      radial-gradient(90% 60% at 4% 108%, rgba(176, 132, 60, 0.13) 0%, transparent 62%),
+      linear-gradient(178deg, var(--bone) 0%, #f4eaf0 34%, var(--lilac-1) 72%, var(--lilac-2) 100%);
+  }
+
+  .section-lilac {
+    --text-soft: #514061;
+    background-image:
+      radial-gradient(110% 70% at 10% -8%, rgba(var(--rgb-accent-bright), 0.6) 0%, transparent 60%),
+      radial-gradient(100% 66% at 96% 112%, rgba(var(--rgb-accent-deep), 0.24) 0%, transparent 58%),
+      linear-gradient(176deg, var(--lilac-1) 0%, var(--lilac-2) 46%, var(--lilac-3) 100%);
+  }
+
+  /* o capitulo dela: plum fundo, moldura de ouro, retrato em arco.
+     e o ponto mais escuro e mais caro da pagina de proposito */
+  .section-plum {
+    background-image:
+      radial-gradient(120% 76% at 84% -14%, rgba(var(--rgb-accent), 0.5) 0%, transparent 58%),
+      radial-gradient(90% 60% at 6% 112%, rgba(var(--rgb-flag-bright), 0.16) 0%, transparent 60%),
+      linear-gradient(172deg, var(--deep-3) 0%, var(--deep) 44%, var(--deep-2) 100%);
+    background-color: var(--deep);
+    color: rgba(var(--rgb-bg), 0.84);
+  }
+  .section-plum h2, .section-plum h3 { color: var(--bg); }
+  .section-plum .lead, .section-plum p { color: rgba(var(--rgb-bg), 0.78); }
+  .section-plum .eyebrow { color: var(--gold-soft); }
+  .section-plum::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(var(--rgb-flag-bright), 0.42), transparent);
+  }
+
+  /* filete de ouro no topo de cada pele clara: e o que separa um capitulo
+     do outro sem precisar de borda cinza */
+  .section-bone::after,
+  .section-lilac::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-line) 22%, rgba(var(--rgb-accent), 0.4) 50%, var(--gold-line) 78%, transparent);
+    pointer-events: none;
+  }
+
+  /* os blocos escuros ganham o mesmo filete, para o corte nao ficar seco */
+  .section-dark > .container:first-child::before,
+  .section-dark > .split:first-child::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(var(--rgb-flag-bright), 0.3), transparent);
+  }
+
+  /* ------------------------------------------------------------
+     3. NUMERACAO DE CAPITULO
+     ------------------------------------------------------------ */
+  main { counter-reset: cap; }
+  main > section[id] { counter-increment: cap; }
+  main > section[id]:not(.hero)::before {
+    content: counter(cap, decimal-leading-zero);
+    position: absolute;
+    top: clamp(20px, 3.4vw, 46px);
+    right: clamp(14px, 3vw, 44px);
+    z-index: 0;
+    font-family: var(--font-display);
+    font-size: clamp(2.6rem, 5.4vw, 5.2rem);
+    line-height: 1;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    color: rgba(var(--rgb-accent-deep), 0.16);
+    pointer-events: none;
+    user-select: none;
+  }
+  .section-dark::before { color: rgba(var(--rgb-flag-bright), 0.2) !important; }
+  .section-lilac::before { color: rgba(var(--rgb-deep), 0.15) !important; }
+
+  /* no site completo o capitulo se anuncia pelo nome: "07" nao diz nada para quem
+     ainda nao leu a pagina, e o nome em filete de ouro no canto faz o olho descer.
+     curta e indice mantem o contador - la a pagina inteira ja e um indice */
+  :root[data-tema="lilas"] main > section[id][data-cap]::before {
+    content: attr(data-cap);
+    font-family: var(--font-body);
+    font-size: clamp(0.66rem, 1.05vw, 0.84rem);
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    line-height: 1;
+    text-align: right;
+    max-width: 42vw;
+    padding-top: 11px;
+    border-top: 1px solid var(--gold-line);
+    color: rgba(var(--rgb-accent-deep), 0.62) !important;
+  }
+  :root[data-tema="lilas"] main > section[id][data-cap].section-dark::before,
+  :root[data-tema="lilas"] main > section[id][data-cap].section-plum::before {
+    color: rgba(var(--rgb-flag-bright), 0.66) !important;
+    border-top-color: rgba(var(--rgb-flag-bright), 0.34);
+  }
+  @media (max-width: 760px) {
+    :root[data-tema="lilas"] main > section[id][data-cap]::before {
+      top: 20px;
+      right: var(--gutter);
+      max-width: 54vw;
+      letter-spacing: 0.2em;
+    }
+  }
+
+  /* ------------------------------------------------------------
+     4. ORO NO TEXTO DE APOIO
+     ------------------------------------------------------------ */
+  .eyebrow { color: var(--accent-deep); }
+  .eyebrow::before {
+    content: "";
+    width: 26px;
+    height: 1px;
+    background: linear-gradient(90deg, var(--gold), rgba(var(--rgb-accent), 0.15));
+  }
+  /* o chip da hero ja traz o ponto pulsante e mora sobre placa escura: la o fio
+     de ouro e redundante e o accent-deep some atras do scrim */
+  .eyebrow.hero-eyebrow { color: var(--accent-bright); }
+  .eyebrow.hero-eyebrow::before { content: none; }
+  .section-dark .eyebrow,
+  .site-footer .eyebrow { color: var(--gold-soft); }
+  .section-dark .eyebrow::before,
+  .site-footer .eyebrow::before {
+    background: linear-gradient(90deg, var(--gold-soft), rgba(var(--rgb-flag-bright), 0.05));
+  }
+
+  /* o "em" dos titulos sobe um degrau de saturacao, mas so onde o fundo e claro:
+     a hero e os blocos escuros ja tem o accent-bright proprio e uma folha de camada
+     final engoliria esse acento se a regra fosse global */
+  :root[data-tema="lilas"] .section-bone h1 em,
+  :root[data-tema="lilas"] .section-bone h2 em,
+  :root[data-tema="lilas"] .section-bone h3 em,
+  :root[data-tema="lilas"] .section-lilac h1 em,
+  :root[data-tema="lilas"] .section-lilac h2 em,
+  :root[data-tema="lilas"] .section-lilac h3 em,
+  :root[data-tema="lilas"] main > section:not(.hero):not(.section-dark):not(.section-plum):not(.idx-final):not(.c-midia):not(.c-visit) h2 em {
+    color: var(--accent-mid);
+  }
+  /* no desktop o titulo da hero mora no painel osso, ao lado do arco: o scrim fica
+     inteiro na coluna da foto (lido: 708-1188 de 1280) e nao passa atras de nenhuma
+     linha. accent-bright ali e 1,57:1. so no celular o texto desce sobre a foto */
+  :root[data-tema="lilas"] .hero-title em { color: var(--accent-mid); }
+  :root[data-tema="lilas"] .section-dark h2 em,
+  :root[data-tema="lilas"] .section-dark h3 em,
+  :root[data-tema="lilas"] .section-plum h2 em,
+  :root[data-tema="lilas"] .section-plum h3 em,
+  :root[data-tema="lilas"] .idx-final h2 em,
+  :root[data-tema="lilas"] .c-midia h2 em,
+  :root[data-tema="lilas"] .c-visit h2 em { color: var(--accent-bright); }
+
+  /* ------------------------------------------------------------
+     5. MATERIAL DE CARD
+     ------------------------------------------------------------ */
+  .sign-q,
+  .pick-card,
+  .aud-card,
+  .faq-card,
+  .trust-card {
+    background-image: linear-gradient(168deg, rgba(255, 255, 255, 0.94) 0%, rgba(var(--rgb-tint), 0.72) 100%);
+    border-color: rgba(var(--rgb-accent-deep), 0.2);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset, var(--shadow-chip);
+  }
+
+  /* canto de ouro: o detalhe que faz o card parecer montado, nao impresso */
+  .sign-q,
+  .pick-card,
+  .aud-card,
+  .trust-card { position: relative; }
+  .sign-q::after,
+  .pick-card::after,
+  .aud-card::after,
+  .trust-card::after {
+    content: "";
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 13px;
+    height: 13px;
+    border-top: 1px solid var(--gold-line);
+    border-right: 1px solid var(--gold-line);
+    opacity: 0;
+    transition: opacity var(--dur-fast) var(--ease-out);
+    pointer-events: none;
+  }
+  .sign-q:hover::after,
+  .pick-card:hover::after,
+  .aud-card:hover::after,
+  .trust-card:hover::after,
+  .sign-q:focus-within::after,
+  .pick-card:focus-within::after { opacity: 1; }
+
+  .sign-q:hover,
+  .pick-card:hover,
+  .aud-card:hover,
+  .trust-card:hover {
+    border-color: rgba(var(--rgb-accent), 0.46);
+    background-image: linear-gradient(168deg, #fff 0%, rgba(var(--rgb-tint-deep), 0.78) 100%);
+  }
+
+  /* os icones de entrada deixam de ser cinza-claro: viram disco lilas com
+     anel de ouro, que e a assinatura da marca */
+  .pick-card-ic,
+  .aud-ic,
+  .trust-ic {
+    background: radial-gradient(120% 120% at 30% 20%, var(--lilac-2), rgba(var(--rgb-accent), 0.42));
+    border: 1px solid var(--gold-line);
+    color: var(--deep-2);
+  }
+
+  /* ------------------------------------------------------------
+     6. INDICES E FILETES
+     ------------------------------------------------------------ */
+  .t-num { color: var(--gold); }
+  .step-mark {
+    background: radial-gradient(120% 120% at 30% 22%, #fff, var(--lilac-2));
+    border-color: var(--gold-line);
+    color: var(--deep-2);
+  }
+  .pick-rule,
+  .signs-foot hr { border-color: var(--gold-line); }
+
+  /* chips/tags ganham corpo em vez de contorno fantasma */
+  .teaser-tags li,
+  .foot-chips button,
+  .foot-tag {
+    background: rgba(255, 255, 255, 0.78);
+    border-color: rgba(var(--rgb-accent-deep), 0.26);
+    color: var(--deep);
+    box-shadow: var(--shadow-chip);
+  }
+
+  /* ------------------------------------------------------------
+     7. BOTOES
+     ------------------------------------------------------------ */
+  .btn-primary,
+  .btn-dark {
+    box-shadow: 0 0 0 1px var(--gold-line), var(--shadow-lift);
+  }
+  .btn-primary:hover,
+  .btn-dark:hover { box-shadow: 0 0 0 1px rgba(var(--rgb-flag-bright), 0.62), var(--shadow-lift); }
+  .btn-ghost { border-color: rgba(var(--rgb-accent-deep), 0.34); }
+  .btn-ghost:hover { border-color: var(--gold); }
+
+  /* ------------------------------------------------------------
+     8. CABECALHO E RODAPE
+     ------------------------------------------------------------ */
+  /* o cabecalho nunca fica solto sobre a foto: a placa osso existe no frame zero.
+     por isso o estado ":not(.scrolled)" de responsive.css e curta.css - escrito para
+     um header transparente sobre hero escura - pintava a marca de branco sobre osso
+     e o "PODOLOGIA" sumia ate o primeiro scroll. a placa manda, a tinta volta */
+  .site-header {
+    background: linear-gradient(180deg, rgba(248, 244, 246, 0.9), rgba(242, 233, 243, 0.82));
+    border-bottom-color: var(--gold-line);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+  .site-header.scrolled {
+    background: linear-gradient(180deg, rgba(248, 244, 246, 0.97), rgba(242, 233, 243, 0.95));
+  }
+  .site-header:not(.scrolled)::before { content: none; }
+  .site-header:not(.scrolled) .brand-text strong { color: var(--deep-2); }
+  .site-header:not(.scrolled) .brand-text small { color: var(--accent-deep); }
+  .site-header:not(.scrolled) .brand-face {
+    box-shadow: 0 0 0 1px var(--gold-line), 0 8px 18px -12px rgba(var(--rgb-deep-2), 0.55);
+  }
+  .site-header:not(.scrolled) .menu-toggle {
+    background: rgba(var(--rgb-accent), 0.12);
+    border-color: var(--gold-line);
+  }
+  .site-header:not(.scrolled) .menu-toggle span { background: var(--deep-2); }
+  .site-header:not(.scrolled) .main-nav a { color: var(--deep-2); }
+  .site-footer {
+    background-image:
+      radial-gradient(120% 80% at 12% -20%, rgba(var(--rgb-accent), 0.42) 0%, transparent 58%),
+      radial-gradient(100% 70% at 90% 118%, rgba(var(--rgb-flag-bright), 0.14) 0%, transparent 60%);
+    background-color: var(--deep-2);
+  }
+
+  /* ------------------------------------------------------------
+     9. ORO PRESENTE — o que faltava para a pagina parecer cara
+     ------------------------------------------------------------ */
+  :root[data-tema="lilas"] main > section[id]:not(.hero)::before {
+    color: rgba(var(--rgb-flag), 0.3);
+  }
+  .section-lilac::before, .section-bone::before { color: rgba(var(--rgb-flag), 0.26) !important; }
+
+  /* chip de categoria dos cards: antes era texto lilas sobre branco, agora e
+     pastilha com anel de ouro */
+  .sign-cat,
+  .aud-name,
+  .pick-card-t { letter-spacing: 0.14em; }
+  .sign-cat {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 10px 4px 8px;
+    border: 1px solid var(--gold-line);
+    border-radius: var(--r-pill);
+    background: linear-gradient(120deg, rgba(var(--rgb-flag-bright), 0.24), rgba(255, 255, 255, 0.7));
+    color: var(--flag);
+  }
+  .sign-cat .icon { color: var(--gold); }
+
+  /* os marcadores de lista viram losangos de ouro, nao bullets cinza */
+  .safety-list .icon,
+  .session-real-list .icon,
+  .tech-col .icon { color: var(--gold-soft); }
+
+  /* filete de ouro sob o numero dos indices */
+  .t-num { font-variant-numeric: tabular-nums; }
+  .g-num { color: var(--gold-soft); }
+
+  /* ------------------------------------------------------------
+     10. OBJETO, NAO BLOCO — o teaser do indice e o mapa do pe
+     ------------------------------------------------------------ */
+  .teaser {
+    border-color: var(--gold-line);
+    background-image: linear-gradient(158deg, #fff 0%, var(--lilac-1) 62%, var(--lilac-2) 100%);
+    box-shadow: var(--shadow-lift);
+  }
+  .teaser-tags li { border-color: rgba(var(--rgb-accent-deep), 0.3); }
+
+  .foot-shell {
+    border-color: var(--gold-line);
+    background-image: linear-gradient(168deg, rgba(255, 255, 255, 0.9), rgba(var(--rgb-tint), 0.66));
+    box-shadow: var(--shadow-soft);
+  }
+  /* o pe desenhado some no osso: sobe o preenchimento e o anel ganha ouro */
+  :root[data-tema="lilas"] .foot-region > * {
+    fill: rgba(var(--rgb-accent), 0.16);
+    stroke: rgba(var(--rgb-accent-deep), 0.5);
+  }
+  :root[data-tema="lilas"] .foot-body { stroke: var(--deep); stroke-width: 2; }
+  :root[data-tema="lilas"] .foot-toes > * { fill: var(--lilac-2); stroke: var(--deep); }
+  .foot-pin { box-shadow: 0 0 0 3px rgba(var(--rgb-flag-bright), 0.38); }
+
+
+  /* ------------------------------------------------------------
+     11. RETRATO DA SOBRE: moldura dupla de ouro sobre o lilas
+     ------------------------------------------------------------ */
+  .about-frame {
+    background: linear-gradient(180deg, rgba(var(--rgb-accent-bright), 0.7) 0 42%, var(--lilac-3) 100%);
+    box-shadow:
+      0 0 0 1px rgba(var(--rgb-flag), 0.42),
+      0 0 0 9px rgba(255, 255, 255, 0.66),
+      0 0 0 10px rgba(var(--rgb-flag), 0.24),
+      var(--shadow-lift);
+  }
+  .section-plum .about-frame {
+    background: linear-gradient(180deg, rgba(var(--rgb-accent), 0.34) 0 40%, rgba(var(--rgb-deep-2), 0.9) 100%);
+    box-shadow:
+      0 0 0 1px rgba(var(--rgb-flag-bright), 0.5),
+      0 0 0 10px rgba(var(--rgb-deep-2), 0.5),
+      0 0 0 11px rgba(var(--rgb-flag-bright), 0.22),
+      var(--shadow-lift);
+  }
+  /* ------------------------------------------------------------
+     13. HERO — o retrato novo ja vem com luz de ouro e parede lilas,
+     entao o banho da marca so amarra, sem cobrir a cena
+     ------------------------------------------------------------ */
+  :root[data-tema="lilas"] .hero-scrim {
+    background:
+      linear-gradient(180deg, rgba(var(--rgb-deep-2), 0.34) 0%, transparent 16%, transparent 46%, rgba(var(--rgb-deep-2), 0.5) 84%, rgba(var(--rgb-deep-2), 0.74)),
+      linear-gradient(210deg, rgba(var(--rgb-flag-bright), 0.1), transparent 42%, rgba(var(--rgb-deep-3), 0.22));
+  }
+  :root[data-tema="lilas"] .hero-scrim::after { opacity: 0.1; }
+  :root[data-tema="lilas"] .hero-arch img { object-position: 50% 24%; }
+  @media (orientation: landscape) and (max-height: 510px) and (pointer: coarse) {
+    :root[data-tema="lilas"] .hero-title em { color: var(--accent-bright); }
+    :root[data-tema="lilas"] .hero-arch img { object-position: 50% 38%; mask-image: none; }
+  }
+  @media (max-width: 760px) {
+    /* o retrato mobile ja vem recortado no 0,41 do arco, entao o enquadramento e
+       o proprio arquivo: nao ha o que reposicionar. a ma antiga apagava o corpo em
+       80% e sumia com a maca creme - segura ela ate o pe, onde o scrim assume o
+       contraste do texto e a foto continua sendo consultorio, nao fundo roxo */
+    :root[data-tema="lilas"] .hero-arch img {
+      object-position: 50% 0;
+      -webkit-mask-image: linear-gradient(180deg, #000 0 56%, rgba(0, 0, 0, 0.92) 72%, rgba(0, 0, 0, 0.6) 86%, rgba(0, 0, 0, 0.22) 100%);
+      mask-image: linear-gradient(180deg, #000 0 56%, rgba(0, 0, 0, 0.92) 72%, rgba(0, 0, 0, 0.6) 86%, rgba(0, 0, 0, 0.22) 100%);
+    }
+    /* aqui o titulo desce para dentro do arco: atras dele ha scrim, nao osso.
+       lido no screenshot: com o rampa do desktop o jaleco claro deixava o fundo do
+       "especializado." em luminancia 0,40 - 1,32:1 contra o accent-bright. a rampa
+       mobile fecha mais cedo e mais fundo para o texto sentar em ~0,10 */
+    :root[data-tema="lilas"] .hero-title em { color: var(--accent-bright); }
+    :root[data-tema="lilas"] .hero-scrim {
+      background:
+        linear-gradient(180deg,
+          rgba(var(--rgb-deep-2), 0.30) 0%,
+          rgba(var(--rgb-deep-2), 0.18) 26%,
+          rgba(var(--rgb-deep-2), 0.56) 50%,
+          rgba(var(--rgb-deep-2), 0.80) 70%,
+          rgba(var(--rgb-deep-2), 0.92) 100%),
+        linear-gradient(210deg, rgba(var(--rgb-flag-bright), 0.1), transparent 42%, rgba(var(--rgb-deep-3), 0.22));
+    }
+  }
+  /* o arco corta o topo da cena: com o retrato novo a cabeca sobe, o pe da foto
+     segura a bandeja de instrumentais que da a vibe da profissao */
+  .hero-plate { border-color: var(--gold-line); }
+  .hero-plate strong { color: var(--bg); }
+  .hero-plate span { color: var(--gold-soft); }
+  .about-plate { border-color: var(--gold-line); }
+
+  /* ------------------------------------------------------------
+     14. ULTRAPASSAGEM DE CONTRASTE nos blocos claros
+     ------------------------------------------------------------ */
+  .section-bone .lead, .section-lilac .lead { color: var(--text-soft); }
+  .section-bone { --text-soft: #5a4a68; }
+
+  /* ------------------------------------------------------------
+     15. O MESMO MATERIAL nas outras duas folhas
+         curta e indice nao usam as classes de pele: aqui elas recebem a
+         mesma respiracao osso/lilas/plum para as tres paginas parecerem
+         uma marca so, e nao um site com dois apendices
+     ------------------------------------------------------------ */
+  .c-sec, .c-svc, .c-pe, .idx-body, .faq.section-blush { position: relative; }
+
+  .c-svc,
+  .c-sec:not(.c-svc):not(.c-pe):not(.c-visit),
+  .idx-body {
+    background-color: var(--bone);
+    background-image:
+      radial-gradient(120% 78% at 88% -12%, rgba(var(--rgb-accent), 0.13) 0%, transparent 58%),
+      radial-gradient(90% 60% at 4% 108%, rgba(176, 132, 60, 0.11) 0%, transparent 62%),
+      linear-gradient(178deg, var(--bone) 0%, #f4eaf0 34%, var(--lilac-1) 72%, var(--lilac-2) 100%);
+  }
+
+  .c-pe,
+  .faq.section-blush {
+    background-color: var(--lilac-1);
+    background-image:
+      radial-gradient(110% 70% at 10% -8%, rgba(var(--rgb-accent-bright), 0.6) 0%, transparent 60%),
+      radial-gradient(100% 66% at 96% 112%, rgba(var(--rgb-accent-deep), 0.24) 0%, transparent 58%),
+      linear-gradient(176deg, var(--lilac-1) 0%, var(--lilac-2) 46%, var(--lilac-3) 100%);
+  }
+  .c-pe h2 em, .faq.section-blush h2 em { color: var(--accent-mid); }
+
+  .c-midia,
+  .c-visit,
+  .idx-final {
+    background-color: var(--deep);
+    background-image:
+      radial-gradient(120% 76% at 84% -14%, rgba(var(--rgb-accent), 0.5) 0%, transparent 58%),
+      radial-gradient(90% 60% at 6% 112%, rgba(var(--rgb-flag-bright), 0.16) 0%, transparent 60%),
+      linear-gradient(172deg, var(--deep-3) 0%, var(--deep) 44%, var(--deep-2) 100%);
+  }
+
+  /* o fio de ouro abre e fecha cada capitulo, igual ao indice */
+  .c-svc::after,
+  .c-pe::after,
+  .c-sec:not(.c-svc):not(.c-pe):not(.c-visit)::after,
+  .idx-body::after,
+  .faq.section-blush::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-line) 22%, rgba(var(--rgb-accent), 0.4) 50%, var(--gold-line) 78%, transparent);
+    pointer-events: none;
+  }
+  .c-midia::after,
+  .c-visit::after,
+  .idx-final::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(var(--rgb-flag-bright), 0.42), transparent);
+    pointer-events: none;
+  }
+
+  .c-sec .eyebrow::before,
+  .idx-body .eyebrow::before,
+  .faq .eyebrow::before {
+    background: linear-gradient(90deg, var(--gold), rgba(var(--rgb-accent), 0.15));
+  }
+  .c-midia .eyebrow, .c-visit .eyebrow, .idx-final .eyebrow { color: var(--gold-soft); }
+  .c-midia .eyebrow::before, .c-visit .eyebrow::before, .idx-final .eyebrow::before {
+    background: linear-gradient(90deg, var(--gold-soft), rgba(var(--rgb-flag-bright), 0.05));
+  }
+
+  .c-svc-item a,
+  .c-pe-shell,
+  .treatment-index li {
+    background-image: linear-gradient(168deg, rgba(255, 255, 255, 0.94) 0%, rgba(var(--rgb-tint), 0.72) 100%);
+    border-color: rgba(var(--rgb-accent-deep), 0.2);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset, var(--shadow-chip);
+  }
+  .c-svc-item a:hover,
+  .treatment-index li:hover {
+    border-color: rgba(var(--rgb-accent), 0.46);
+    background-image: linear-gradient(168deg, #fff 0%, rgba(var(--rgb-tint-deep), 0.78) 100%);
+  }
+}
+
+@layer signature {
+  /* ------------------------------------------------------------
+     16. RODAPÉ — o fecho da pagina nao pode ser lista crua
+     ------------------------------------------------------------ */
+  :root[data-tema="lilas"] .site-footer {
+    background:
+      radial-gradient(70% 40% at 50% 0%, rgba(var(--rgb-accent), 0.16), transparent 62%),
+      linear-gradient(180deg, var(--deep-2), var(--deep));
+    padding-top: clamp(44px, 6vw, 86px);
+  }
+  :root[data-tema="lilas"] .footer-seal {
+    display: flex;
+    align-items: center;
+    gap: clamp(14px, 2.4vw, 26px);
+    margin-bottom: clamp(26px, 3.4vw, 46px);
+  }
+  :root[data-tema="lilas"] .footer-seal .seal-rule {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(var(--rgb-gold-soft), 0.5));
+  }
+  :root[data-tema="lilas"] .footer-seal .seal-rule:last-child {
+    background: linear-gradient(270deg, transparent, rgba(var(--rgb-gold-soft), 0.5));
+  }
+  :root[data-tema="lilas"] .footer-seal .seal-mark {
+    width: 21px;
+    height: 42px;
+    color: rgba(var(--rgb-gold-soft), 0.78);
+    flex: none;
+  }
+  :root[data-tema="lilas"] .footer-brand { gap: 14px; }
+  :root[data-tema="lilas"] .footer-tag {
+    font-size: 1.06rem !important;
+    color: rgba(var(--rgb-lilac-1), 0.82) !important;
+    max-width: 32ch;
+  }
+  :root[data-tema="lilas"] .footer-whats {
+    border-color: rgba(var(--rgb-gold-soft), 0.42);
+    background: rgba(var(--rgb-gold-soft), 0.08);
+    font-variant-numeric: tabular-nums;
+  }
+  :root[data-tema="lilas"] .footer-social a {
+    padding: 7px 14px;
+    border: 1px solid rgba(var(--rgb-lilac-1), 0.18);
+    border-radius: var(--r-pill);
+    background: rgba(var(--rgb-lilac-1), 0.05);
+    font-size: 0.78rem;
+    letter-spacing: 0.02em;
+  }
+  :root[data-tema="lilas"] .footer-social a:hover {
+    border-color: rgba(var(--rgb-gold-soft), 0.6);
+    background: rgba(var(--rgb-gold-soft), 0.14);
+  }
+  :root[data-tema="lilas"] .footer-col h3 {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: var(--gold-soft);
+  }
+  :root[data-tema="lilas"] .footer-col h3::before {
+    content: "";
+    width: 20px;
+    height: 1px;
+    background: var(--gold-soft);
+    opacity: 0.7;
+  }
+  :root[data-tema="lilas"] .footer-info {
+    gap: 13px;
+    padding: clamp(16px, 2vw, 22px);
+    border: 1px solid rgba(var(--rgb-lilac-1), 0.13);
+    border-radius: var(--r-card);
+    background: linear-gradient(170deg, rgba(var(--rgb-lilac-1), 0.07), rgba(var(--rgb-lilac-1), 0.02));
+    align-content: start;
+  }
+  /* a placa largada em coluna unica virava faixa vazia: duas colunas usam a largura */
+  @media (min-width: 900px) {
+    :root[data-tema="lilas"] .footer-info {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: clamp(18px, 3vw, 44px);
+    }
+    :root[data-tema="lilas"] .footer-info h3 { grid-column: 1 / -1; }
+  }
+  :root[data-tema="lilas"] .footer-info .icon { color: var(--gold-soft); }
+  :root[data-tema="lilas"] .footer-info a {
+    color: var(--bg);
+    text-decoration: underline;
+    text-decoration-color: rgba(var(--rgb-gold-soft), 0.5);
+    text-underline-offset: 3px;
+  }
+  :root[data-tema="lilas"] .footer-bottom {
+    border-top-color: rgba(var(--rgb-lilac-1), 0.16);
+    letter-spacing: 0.01em;
+  }
+  :root[data-tema="lilas"] .footer-top-link {
+    padding: 9px 16px;
+    border: 1px solid rgba(var(--rgb-lilac-1), 0.2);
+    border-radius: var(--r-pill);
+    font-size: 0.76rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: border-color var(--dur-fast), color var(--dur-fast), transform var(--dur-fast) var(--ease-out);
+  }
+  :root[data-tema="lilas"] .footer-top-link:hover {
+    border-color: rgba(var(--rgb-gold-soft), 0.6);
+    transform: translateY(-2px);
+  }
+  /* entre tablet e desktop a terceira coluna ficava vazia acima da placa:
+     duas colunas seguram o olho ate o rodape */
+  @media (max-width: 1279px) and (min-width: 901px) {
+    :root[data-tema="lilas"] .footer-top { grid-template-columns: 1.55fr 1fr; }
+  }
+  @media (max-width: 760px) {
+    :root[data-tema="lilas"] .site-footer { padding-top: 34px; }
+    :root[data-tema="lilas"] .footer-top { gap: 24px; }
+    .site-footer .footer-brand {
+      max-width: none;
+      justify-items: center;
+      text-align: center;
+      padding: 20px 14px;
+      border: 1px solid var(--line-light);
+      border-radius: 20px;
+      background: rgba(var(--rgb-bg), 0.06);
+    }
+    .footer-brand .brand { justify-content: center; text-align: left; }
+    .footer-brand .footer-whats { justify-content: center; text-align: center; min-height: 46px; }
+    .footer-brand .footer-social { justify-content: center; gap: 8px; }
+    :root[data-tema="lilas"] .footer-seal { margin-bottom: 24px; }
+    :root[data-tema="lilas"] .footer-bottom {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+    }
+  }
+}
+
+@layer signature {
+  .modal-registro {
+    margin: 22px 0 0;
+    padding: 0 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: 16px;
+    background: var(--surface);
+  }
+  .modal-registro > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 48px;
+    gap: 12px;
+    list-style: none;
+    color: var(--deep-2);
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .modal-registro > summary::-webkit-details-marker { display: none; }
+  .modal-registro > summary::after {
+    content: "";
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid;
+    border-bottom: 2px solid;
+    transform: rotate(45deg);
+    margin-inline-end: 4px;
+  }
+  .modal-registro[open] > summary::after { transform: rotate(225deg); }
+  .modal-registro > .modal-media { margin: 0 0 14px; }
+  .mg {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 0 0 14px;
+  }
+  .mg-vid { grid-column: 1 / -1; }
+  .mg-tile {
+    position: relative;
+    margin: 0;
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--deep-2);
+    box-shadow: inset 0 0 0 1px rgba(var(--rgb-lilac-1), 0.16);
+  }
+  .mg-tile img,
+  .mg-tile video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    background: #000;
+  }
+  .mg-vid video { aspect-ratio: 16 / 9; object-fit: contain; }
+  .mg-flag {
+    position: absolute;
+    left: 8px;
+    bottom: 8px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--bg);
+    background: rgba(var(--rgb-deep), 0.74);
+    padding: 4px 8px;
+    border-radius: var(--r-pill);
+    pointer-events: none;
+  }
+  .mg-tile img[src*="/real-"] + .mg-flag {
+    color: #1d1220;
+    background: rgba(var(--rgb-gold-soft), 0.9);
+  }
+  /* no video o rodape e do player: a etiqueta sobe para nao brigar com os controles */
+  .mg-vid .mg-flag {
+    left: auto;
+    right: 8px;
+    bottom: auto;
+    top: 8px;
+    background: rgba(var(--rgb-deep), 0.82);
+  }
+
+  /* ------------------------------------------------------------
+     18. CENTRAL DE TRATAMENTOS — faixa de avaliacao (o resto da
+     central mora na folha propria tratamentos.css)
+     ------------------------------------------------------------ */
+  .t-feature {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(14px, 3vw, 30px);
+    margin: clamp(22px, 3vw, 34px) 0;
+    padding: clamp(18px, 3vw, 30px);
+    border: 1px solid var(--line-strong);
+    border-left: 4px solid var(--accent);
+    border-radius: 22px;
+    background:
+      linear-gradient(150deg, var(--surface), var(--bg-alt));
+    box-shadow: var(--shadow-chip);
+  }
+  .t-feature .eyebrow { margin-bottom: 8px; }
+  .t-feature h3 {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 1.1rem + 1.5vw, 2.3rem);
+    line-height: 1.06;
+    margin: 0 0 8px;
+  }
+  .t-feature p { font-size: 0.94rem; color: var(--text-soft); margin: 0; max-width: 54ch; }
+  .t-feature-go { white-space: nowrap; }
+  /* em 320 o botao de foco nao cabe em uma linha: ele quebra, a pagina nao */
+  @media (max-width: 400px) {
+    .t-feature-go { white-space: normal; max-width: 100%; text-align: left; }
+  }
+  @media (max-width: 760px) {
+    .t-feature { grid-template-columns: minmax(0, 1fr); }
+    .t-feature-go { width: 100%; justify-self: stretch; white-space: normal; text-align: center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .t-feature-go { transition: none; }
+  }
+
+  /* ------------------------------------------------------------
+     19. FAQ AGRUPADA — rotulo de categoria entre os acordeoes
+     ------------------------------------------------------------ */
+  .faq-group .faq-cat {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--line-strong);
+    background: var(--tint);
+    font-size: clamp(1.25rem, 1rem + 0.7vw, 1.65rem);
+    color: var(--deep-2);
+  }
+  .faq-cat::before { content: ""; width: 18px; height: 1px; flex: none; background: var(--gold); }
+}
+/* Navegação do rodapé */
+.site-footer .footer-col:not(.footer-info) ul { gap: 8px; }
+.site-footer .footer-col:not(.footer-info) li a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid rgba(226, 207, 249, 0.2);
+  border-radius: 12px;
+  background: rgba(226, 207, 249, 0.06);
+  color: #f3e9ff;
+  font-size: 0.95rem;
+  text-align: left;
+}
+.site-footer .footer-col:not(.footer-info) li a::after {
+  content: "›";
+  position: static;
+  width: auto;
+  height: auto;
+  background: none;
+  color: #d8b7f5;
+  font-size: 1.3rem;
+  line-height: 1;
+  transform: none;
+}
+.site-footer .footer-col:not(.footer-info) li a:hover,
+.site-footer .footer-col:not(.footer-info) li a:focus-visible {
+  background: rgba(226, 207, 249, 0.15);
+  border-color: #b99bd8;
+  transform: none;
+}
+@media (max-width: 760px) {
+  .site-footer nav.footer-col h3 { justify-content: center; text-align: center; }
+  .site-footer nav.footer-col h3::before { display: none; }
+  .site-footer nav.footer-col ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .site-footer nav.footer-col li { min-width: 0; }
+  .site-footer nav.footer-col li a { height: 100%; overflow-wrap: anywhere; font-size: 0.88rem; }
+}

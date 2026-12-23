@@ -1,0 +1,129 @@
+/* ============================================================
+   CLAUDETE HADDAD · PODOLOGIA — design tokens
+   Camada 1/6 · tokens
+   Contrato de papeis: quem reescreve a identidade (temas.css) so
+   precisa trocar os valores abaixo, nunca as regras de componente.
+   ============================================================ */
+
+@layer tokens, base, components, sections, motion, responsive;
+
+@layer tokens {
+  :root {
+    /* ---------- identidade padrao: Rosé ---------- */
+    /* cor */
+    --deep: #46262e;
+    --deep-2: #331b22;
+    --deep-3: #5a343e;
+    --accent-deep: #8a5a66;
+    --accent-mid: #a85f6d;
+    --accent: #b76e79;
+    --accent-bright: #d1939c;
+    --tint: #f2e3de;
+    --tint-deep: #e7cfc7;
+    --bg: #fbf7f4;
+    --bg-alt: #faf3ee;
+    --surface: #ffffff;
+    --text: #33222a;
+    --text-soft: #6e5a60;
+    --on-deep: #fbf7f4;
+    --on-deep-soft: rgba(var(--rgb-bg), 0.82);
+    --on-accent: #fff8f6;
+    --flag: #96651d;
+    --flag-bright: #d8a94a;
+
+    /* trios para rgba() */
+    --rgb-deep: 70, 38, 46;
+    --rgb-deep-2: 51, 27, 34;
+    --rgb-deep-3: 90, 52, 62;
+    --rgb-accent: 183, 110, 121;
+    --rgb-accent-bright: 209, 147, 156;
+    --rgb-accent-deep: 138, 90, 102;
+    --rgb-bg: 251, 247, 244;
+    --rgb-tint: 242, 227, 222;
+    --rgb-tint-deep: 231, 207, 199;
+    --rgb-flag: 150, 101, 29;
+    --rgb-flag-bright: 216, 169, 74;
+    --rgb-shadow: 51, 27, 34;
+
+    /* linhas */
+    --line: rgba(var(--rgb-deep), 0.14);
+    --line-strong: rgba(var(--rgb-deep), 0.24);
+    --line-light: rgba(var(--rgb-bg), 0.18);
+
+    /* forma */
+    --r-arch: 999px 999px 22px 22px;
+    --r-arch-sm: 220px 220px 16px 16px;
+    --r-oval: 50%;
+    --r-lg: 26px;
+    --r-md: 18px;
+    --r-sm: 12px;
+    --r-card: 16px;
+    --r-pill: 999px;
+    --r-btn: 999px;
+
+    /* tipografia */
+    --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+    --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+    --lh-tight: 1.06;
+    --lh-body: 1.66;
+    --track-eyebrow: 0.22em;
+
+    /* ritmo */
+    --gutter: clamp(20px, 4.4vw, 72px);
+    --cw: 1280px;
+    --sec-pad: clamp(84px, 9vw, 168px);
+    --header-h: 74px;
+
+    /* materia e acabamento (varia por tema) */
+    --card-bg: var(--surface);
+    --card-line: var(--line);
+    --img-filter: saturate(1) contrast(1);
+    /* filtro das imagens geradas (marcadas como ilustrativas); os temas que nao
+       querem duotone herdam o filtro comum */
+    --ilus-filter: var(--img-filter);
+    --grain-alpha: 0.42;
+    --glow-alpha: 0.55;
+    --title-weight: 400;
+    --title-italic: normal;
+    --title-transform: none;
+    --title-track: -0.015em;
+    --eyebrow-transform: uppercase;
+    --eyebrow-weight: 600;
+    --wm-style: italic;
+    --wm-weight: 400;
+    --btn-transform: none;
+    --btn-track: 0.01em;
+    --btn-weight: 600;
+    --rule-style: solid;
+    --focus-ring: rgba(var(--rgb-accent), 0.55);
+
+    /* sombra e luz */
+    --shadow-soft: 0 24px 60px -28px rgba(var(--rgb-deep-2), 0.34);
+    --shadow-lift: 0 34px 90px -34px rgba(var(--rgb-deep-2), 0.46);
+    --shadow-chip: 0 10px 26px -14px rgba(var(--rgb-deep-2), 0.4);
+    /* moldura dos quadros de foto: o tema define o anel, a folha responsiva pode
+       desligar num seletor simples (era por especificidade e voltava no mobile) */
+    --frame: var(--shadow-lift);
+
+    /* movimento */
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    --dur-fast: 0.24s;
+    --dur-mid: 0.5s;
+    --dur-slow: 0.9s;
+
+    /* empilhamento — uma escada so, do conteudo ao que bloqueia a pagina.
+       o <dialog> nativo vive na top layer e nao disputa esses valores */
+    --z-content: 1;
+    --z-decor: 2;
+    --z-rail: 55;
+    --z-header: 60;
+    --z-fab: 70;
+    --z-menu: 110;
+    --z-intro: 120;
+    --z-veil: 130;
+    --z-overlay: 140;
+    --z-review: 200; /* seletor de revisao: so existe com ?tema= na URL */
+  }
+}

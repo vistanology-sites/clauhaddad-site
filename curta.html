@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="lilas">
+<head>
+  <meta charset="utf-8">
+  <script>document.documentElement.classList.add("js");</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Claudete Haddad · Podologia em Praia Grande — versão curta</title>
+  <meta name="description" content="Versão curta e mobile-first do site de Claudete Haddad, podóloga em Praia Grande: imagem real do consultório logo no topo, oito tratamentos, endereço e WhatsApp.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Claudete Haddad · Podologia">
+  <meta property="og:title" content="Claudete Haddad · Podologia em Praia Grande">
+  <meta property="og:description" content="Versão curta: imagem real do consultório, os oito tratamentos que mais chegam ao consultório, endereço e WhatsApp.">
+  <meta property="og:url" content="https://vistanology.github.io/vistanology-pages/curta.html">
+  <meta property="og:image" content="https://vistanology.github.io/vistanology-pages/assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Claudete Haddad, podóloga, em atendimento no consultório">
+  <meta name="theme-color" content="#3A2547">
+  <meta name="robots" content="noindex">
+  <script>
+    /* tema antes da primeira pintura, igual à página completa */
+    (function () {
+      var temas = ["lilas", "mare", "noir", "orquidea", "rose"];
+      var cor = { lilas: "#3A2547", mare: "#123039", noir: "#1A1A18", orquidea: "#2B2138", rose: "#46262E" };
+      var p = new URLSearchParams(location.search).get("tema");
+      var t = p;
+      if (temas.indexOf(t) < 0) t = "lilas";
+      document.documentElement.dataset.tema = t;
+      document.querySelector('meta[name="theme-color"]').content = cor[t];
+    })();
+  </script>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preload" as="image" href="assets/img/clau-abertura.webp" fetchpriority="high" media="(min-width: 761px)">
+  <link rel="preload" as="image" href="assets/img/clau-abertura-mobile.webp" fetchpriority="high" media="(max-width: 760px)">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/instrument-serif-normal-400.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/instrument-serif-italic-400.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/manrope-normal-400700.woff2" crossorigin>
+  <link rel="stylesheet" href="assets/fonts/fonts.css?v=20261213c9">
+  <link rel="stylesheet" href="assets/css/tokens.css?v=20261213c9">
+  <link rel="stylesheet" href="assets/css/base.css?v=20261213c9">
+  <link rel="stylesheet" href="assets/css/components.css?v=20261217d2">
+  <link rel="stylesheet" href="assets/css/sections.css?v=20261217d1">
+  <link rel="stylesheet" href="assets/css/motion.css?v=20261217d2">
+  <link rel="stylesheet" href="assets/css/responsive.css?v=20261217d1">
+  <link rel="stylesheet" href="assets/css/temas.css?v=20261213c9">
+  <link rel="stylesheet" href="assets/css/curta.css?v=20261217c3">
+  <link rel="stylesheet" href="assets/css/problema.css?v=20261213c9">
+  <link rel="stylesheet" href="assets/css/page.css?v=20261217c3">
+  <link rel="stylesheet" href="assets/css/signature.css?v=20261217e2">
+  <link rel="stylesheet" href="assets/css/experiencia.css?v=20261217h1">
+  <script src="assets/js/core.js?v=20261217c3" defer></script>
+  <script src="assets/js/nav.js?v=20261217j1" defer></script>
+  <script src="assets/js/motion.js?v=20261213c9" defer></script>
+  <script src="assets/js/ui.js?v=20261217d1" defer></script>
+  <script src="assets/js/regions.js?v=20261213c9" defer></script>
+  <script src="assets/js/curta-foot.js?v=20261213c9" defer></script>
+  <script src="assets/js/problema.js?v=20261213c9" defer></script>
+  <script src="assets/js/transition.js?v=20261217c3" defer></script>
+</head>
+<body id="topo">
+  <svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+    <defs>
+      <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 12h16m0 0l-6-6m6 6l-6 6"/></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m0 0l-6-6m6 6l6-6"/></symbol>
+      <symbol id="i-diag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7m0 0H9m8 0v8"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6.5-5.2-6.5-10a6.5 6.5 0 0113 0c0 4.8-6.5 10-6.5 10z"/><circle cx="12" cy="10.5" r="2.3" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+      <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M3.5 9.5h17M8 3v4m8-4v4"/></symbol>
+      <symbol id="i-card" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M2.5 10h19M6 14.5h4"/></symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M12 3v3m0 12v3m9-9h-3M6 12H3m14.5-6.5l-2 2m-7 7l-2 2m11 0l-2-2m-7-7l-2-2"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M12 21c-4.5-2.2-7-5.4-7-9V6.5L12 3l7 3.5V12c0 3.6-2.5 6.8-7 9z"/><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M9 11.5l2.2 2.2L15.5 9"/></symbol>
+      <symbol id="i-drop" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M12 3s6 6.6 6 11a6 6 0 01-12 0c0-4.4 6-11 6-11z"/><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M9.5 14.5a2.5 2.5 0 002.5 2.5"/></symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M13 3L5 13.5h5L10 21l8-10.5h-5L13 3z"/></symbol>
+      <symbol id="i-route" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 2L3 21l9-4 9 4L12 2z"/></symbol>
+      <symbol id="i-warn" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></symbol>
+      <symbol id="i-rotate" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M20 11a8 8 0 10-2.3 6.1"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M20 5v6h-6"/></symbol>
+      <symbol id="i-chev-l" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></symbol>
+      <symbol id="i-chev-r" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13l11-6.5-11-6.5z"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M12 20.5C7.7 17.6 4.5 14.7 4.5 11a4.2 4.2 0 018.4-.6c.4-2 2-3.4 3.9-3.4 2.4 0 4.2 1.9 4.2 4.3 0 3.6-3.2 6.5-9 9.2z"/></symbol>
+      <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.1" cy="6.9" r="0.9" fill="currentColor" stroke="none"/></g></symbol>
+      <symbol id="i-mark" viewBox="0 0 40 40"><rect x="1" y="1" width="38" height="38" rx="19" fill="var(--deep)"/><path d="M12 28c0-9.5 3.6-16 8-16s8 6.5 8 16" fill="none" stroke="var(--accent-bright)" stroke-width="2" stroke-linecap="round"/><path d="M10 28h20" stroke="var(--accent-bright)" stroke-width="2" stroke-linecap="round"/><circle cx="20" cy="8.5" r="1.8" fill="var(--flag-bright)"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M6.6 3.8h2.5l1.5 4-2 1.3a11.5 11.5 0 0 0 5.4 5.4l1.3-2 4 1.5v2.5a2 2 0 0 1-2.2 2A16.6 16.6 0 0 1 4.6 6a2 2 0 0 1 2-2.2Z"/></symbol>
+    </defs>
+  </svg>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="Claudete Haddad · Podologia — voltar ao início">
+        <span class="brand-face"><img src="assets/img/clau-nav-retrato.webp" alt="" width="40" height="40" decoding="async"></span>
+        <span class="brand-text">
+          <strong>Claudete Haddad</strong>
+          <small>Podologia</small>
+        </span>
+      </a>
+      <!-- a mesma barra do site completo: invisivel sobre a foto, creme ao rolar -->
+      <nav class="main-nav" aria-label="Navegação principal">
+        <ul>
+          <li><a href="#sobre" data-nav>A Clau</a></li>
+          <li><a href="#tratamentos" data-nav>Tratamentos</a></li>
+          <li><a href="#pe" data-nav>O pé</a></li>
+          <li><a href="#midia" data-nav>Registros</a></li>
+          <li><a href="#visita" data-nav>Onde é</a></li>
+          <li><a href="tratamentos.html#duvidas">Dúvidas</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm header-cta magnetic" href="https://wa.me/5513981440155?text=Ol%C3%A1%2C%20Clau!%20Conheci%20seu%20site%20e%20gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20atendimento%20e%20hor%C3%A1rios%20dispon%C3%ADveis." target="_blank" rel="noopener">
+          <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>
+          <span>Agendar</span>
+        </a>
+        <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Abrir menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Menu de navegação" hidden>
+    <div class="mobile-menu-head">
+      <span class="menu-face"><img src="assets/img/clau-nav-retrato.webp" alt="" width="52" height="52" decoding="async"></span>
+      <span class="menu-face-text">
+        <strong>Claudete Haddad</strong>
+        <small>Podologia · Praia Grande</small>
+      </span>
+    </div>
+    <nav class="mobile-menu-nav" aria-label="Navegação">
+      <ul>
+        <li style="--i:0"><a href="#inicio">Início</a></li>
+        <li style="--i:1"><a href="#sobre">A Clau</a></li>
+        <li style="--i:2"><a href="#tratamentos">Tratamentos</a></li>
+        <li style="--i:3"><a href="#pe">O pé</a></li>
+        <li style="--i:4"><a href="#midia">O consultório</a></li>
+        <li style="--i:5"><a href="#visita">Onde é</a></li>
+        <li style="--i:6"><a href="tratamentos.html">Índice completo</a></li>
+        <li style="--i:7"><a href="tratamentos.html#duvidas">Dúvidas frequentes</a></li>
+      </ul>
+    </nav>
+    <div class="mobile-menu-foot">
+      <a class="btn btn-primary btn-block" href="https://wa.me/5513981440155?text=Ol%C3%A1%2C%20Clau!%20Conheci%20seu%20site%20e%20gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20atendimento%20e%20hor%C3%A1rios%20dispon%C3%ADveis." target="_blank" rel="noopener">
+        <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>
+        <span>Agendar pelo WhatsApp</span>
+      </a>
+      <p>Praia Grande · SP · atendimento com horário marcado</p>
+    </div>
+  </div>
+
+  <main id="conteudo" tabindex="-1">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero c-hero" id="inicio">
+      <div class="c-hero-media">
+        <picture>
+          <source media="(max-width: 760px)" srcset="assets/img/clau-abertura-mobile.webp">
+          <img class="c-hero-portrait" src="assets/img/clau-abertura.webp" alt="" width="864" height="1296" fetchpriority="high" decoding="async">
+        </picture>
+        <span class="c-hero-scrim" aria-hidden="true"></span>
+        <span class="grain" aria-hidden="true"></span>
+      </div>
+
+      <div class="container c-hero-inner">
+        <p class="eyebrow hero-eyebrow"><span class="pulse-dot" aria-hidden="true"></span>Podologia em Praia Grande · SP</p>
+        <h1 class="hero-title c-hero-title">
+          <span class="line"><span>Seus pés merecem</span></span>
+          <span class="line"><span><em>cuidado</em></span></span>
+          <span class="line"><span><em>especializado.</em></span></span>
+        </h1>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg magnetic" href="https://wa.me/5513981440155?text=Ol%C3%A1%2C%20Clau!%20Conheci%20seu%20site%20e%20gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20atendimento%20e%20hor%C3%A1rios%20dispon%C3%ADveis." target="_blank" rel="noopener">
+            <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>
+            <span>Agendar pelo WhatsApp</span>
+            <span class="shine" aria-hidden="true"></span>
+          </a>
+          <div class="hero-cta-side">
+            <a class="btn-ghost" href="https://instagram.com/podologa.claudete" target="_blank" rel="noopener">
+              <svg class="icon" aria-hidden="true"><use href="#i-ig"/></svg>
+              <span>Instagram</span>
+            </a>
+            <a class="btn-ghost" href="#tratamentos">
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+              <span>Tratamentos</span>
+            </a>
+          </div>
+        </div>
+        <div class="hero-cta-note">
+          <button type="button" class="pwb-open" data-pwb>
+            <svg class="icon" aria-hidden="true"><use href="#i-warn"/></svg>
+            <span class="pwb-open-t">Estou com um problema</span>
+            <span class="pwb-open-d">Perguntas r&aacute;pidas e a mensagem sai pronta</span>
+            <svg class="icon pwb-open-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ A CLAU ============ -->
+    <section class="c-sec" id="sobre">
+      <div class="container">
+        <p class="eyebrow reveal">Quem atende você</p>
+        <h2 class="reveal" style="--d:80ms">Conheça <em>a Clau.</em></h2>
+        <div class="c-about-grid reveal" style="--d:140ms">
+          <span class="c-about-face"><img class="clau-profile-photo" src="assets/img/clau-sobre-jaleco.webp" width="768" height="1024" loading="lazy" decoding="async" alt="Claudete Haddad de jaleco, máscara e óculos de proteção no laboratório"></span>
+          <div>
+            <p class="c-about-name">Claudete Haddad</p>
+            <p class="c-about-role">Podologista · Praia Grande</p>
+            <p class="c-about-text">É ela quem recebe, examina, atende e explica. Uma paciente por vez, do início ao fim da sessão.</p>
+            <a class="text-cta" href="sobre.html">Ver formação e trajetória</a>
+          </div>
+        </div>
+        <ul class="c-points reveal" style="--d:200ms">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Escuta antes de qualquer procedimento</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Higiene e proteção em cada etapa</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Encaminhamento quando o caso é médico</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ TRATAMENTOS ============ -->
+    <section class="c-sec c-svc" id="tratamentos">
+      <div class="container c-sec-head">
+        <p class="eyebrow reveal">O que ela trata</p>
+        <h2 class="reveal" style="--d:80ms">Oito motivos para <em>uma conversa.</em></h2>
+        <p class="lead reveal" style="--d:140ms">Toque no que parece com o seu caso e fale direto com a Clau. Nada aqui é diagnóstico.</p>
+      </div>
+      <div class="container">
+        <ul class="c-svc-grid">
+          <li class="c-svc-item reveal"><a href="https://wa.me/5513981440155?text=Ol%C3%A1%2C%20Clau!%20Conheci%20seu%20site%20e%20gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20atendimento%20e%20hor%C3%A1rios%20dispon%C3%ADveis.%20(avalia%C3%A7%C3%A3o%20podol%C3%B3gica)."><svg class="icon" aria-hidden="true"><use href="#i-diag"/></svg><span>Avaliação podológica</span></a></li>
+          <li class="c-svc-item reveal" style="--d:40ms"><a href="https://wa.me/5513981440155?text=Ol%C3%A1%2C%20Clau!%20Conheci%20seu%20site%20e%20gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20atendimento%20e%20hor%C3%A1rios%20dispon%C3%ADveis.%20(unha%20encravada)."><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg><span>Unha encravada</span></a></li>
+          <li class="c-svc-item reveal" style="--d:80ms"><a href="https://wa.me/5513981440155?text=Ol%C3%A1%2C%20Clau!%20Conheci%20seu%20site%20e%20gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20atendimento%20e%20hor%C3%A1rios%20dispon%C3%ADveis.%20(unha%20com%20fungo)."><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg><span>Unha com fungo</span></a></li>
+          <li class="c-svc-item reveal" style="--d:120ms"><a href="https://wa.me/5513981440155?text=Ol%C3%A1%2C%20Clau!%20Conheci%20seu%20site%20e%20gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20atendimento%20e%20hor%C3%A1rios%20dispon%C3%ADveis.%20(calos%20e%20calosidades)."><svg class="icon" aria-hidden="true"><use href="#i-drop"/></svg><span>Calos e calosidades</span></a></li>
+          <li class="c-svc-item reveal" style="--d:40ms"><a href="https://wa.me/5513981440155?text=Ol%C3%A1%2C%20Clau!%20Conheci%20seu%20site%20e%20gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20atendimento%20e%20hor%C3%A1rios%20dispon%C3%ADveis.%20(rachaduras%20no%20calcanhar)."><svg class="icon" aria-hidden="true"><use href="#i-drop"/></svg><span>Rachaduras no calcanhar</span></a></li>
+          <li class="c-svc-item reveal" style="--d:80ms"><a href="https://wa.me/5513981440155?text=Ol%C3%A1%2C%20Clau!%20Conheci%20seu%20site%20e%20gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20atendimento%20e%20hor%C3%A1rios%20dispon%C3%ADveis.%20(verruga%20plantar%2C%20o%20olho%20de%20peixe)."><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span>Verruga plantar</span></a></li>
+          <li class="c-svc-item reveal" style="--d:120ms"><a href="https://wa.me/5513981440155?text=Ol%C3%A1%2C%20Clau!%20Conheci%20seu%20site%20e%20gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20atendimento%20e%20hor%C3%A1rios%20dispon%C3%ADveis.%20(laser%20de%20baixa%20pot%C3%AAncia)."><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg><span>Laser de baixa potência</span></a></li>
+          <li class="c-svc-item reveal" style="--d:160ms"><a href="https://wa.me/5513981440155?text=Ol%C3%A1%2C%20Clau!%20Conheci%20seu%20site%20e%20gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20atendimento%20e%20hor%C3%A1rios%20dispon%C3%ADveis.%20(cuidado%20com%20o%20p%C3%A9%20diab%C3%A9tico)."><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg><span>Pé diabético</span></a></li>
+        </ul>
+        <aside class="teaser-care reveal" aria-labelledby="diabetes-orientacao">
+          <h3 id="diabetes-orientacao">Tem diabetes? Examine os pés todos os dias.</h3>
+          <p>Cuide da glicemia conforme a orientação da sua equipe de saúde. Se notar uma ferida, uma bolha ou qualquer alteração nos pés, procure avaliação de um profissional de saúde sem demora, mesmo que não sinta dor.</p>
+          <a class="text-cta" href="tratamentos.html#pe-diabetico">Ver mais cuidados com os pés</a>
+        </aside>
+        <p class="c-svc-more reveal">
+          <a class="link-inline" href="tratamentos.html">Ver a lista completa e as explicações &rarr;</a>
+          <a class="link-inline" href="index.html#galeria">Ver fotos dos atendimentos &rarr;</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ O PE, PONTO A PONTO ============ -->
+    <section class="c-sec c-pe" id="pe">
+      <div class="container">
+        <div class="c-sec-head">
+          <p class="eyebrow reveal">Toque onde dói</p>
+          <h2 class="reveal">O p&eacute; inteiro, <em>ponto a ponto.</em></h2>
+          <p class="lead reveal">Dez regi&otilde;es que aparecem na agenda da Clau toda semana. Toque no n&uacute;mero e veja o que costuma ser e o que &eacute; feito na sess&atilde;o.</p>
+        </div>
+
+        <div class="c-pe-shell reveal">
+          <div class="c-pe-tabs" role="tablist" aria-label="Vista do p&eacute;">
+            <button type="button" role="tab" class="c-pe-tab is-on" data-cpe="planta" aria-selected="true">Sola</button>
+            <button type="button" role="tab" class="c-pe-tab" data-cpe="dorso" aria-selected="false">Em cima</button>
+          </div>
+
+          <div class="c-pe-stage">
+            <figure class="c-pe-face is-on" data-cpe="planta">
+<svg class="foot-svg" viewBox="0 0 420 660" role="img" aria-label="Desenho da sola do pé com regiões selecionáveis">
+                  <defs>
+                    <linearGradient id="fgSola" x1="0.1" y1="0" x2="0.9" y2="1">
+                      <stop offset="0%" stop-color="var(--fg-1)"/><stop offset="100%" stop-color="var(--fg-2)"/>
+                    </linearGradient>
+                    <clipPath id="clipSola"><path d="M112 190 C110 130 178 122 178 168 C178 130 232 132 232 176 C232 148 272 158 272 192 C272 168 308 178 308 210 C308 190 340 198 340 232 C348 268 338 310 330 350 C320 400 310 448 304 496 C298 544 290 588 264 606 C238 624 200 618 180 596 C162 576 156 540 152 502 C148 460 142 418 134 376 C126 334 114 292 110 250 C108 224 110 204 112 190 Z"/></clipPath>
+                  </defs>
+                  <path class="foot-body" fill="url(#fgSola)" d="M112 190 C110 130 178 122 178 168 C178 130 232 132 232 176 C232 148 272 158 272 192 C272 168 308 178 308 210 C308 190 340 198 340 232 C348 268 338 310 330 350 C320 400 310 448 304 496 C298 544 290 588 264 606 C238 624 200 618 180 596 C162 576 156 540 152 502 C148 460 142 418 134 376 C126 334 114 292 110 250 C108 224 110 204 112 190 Z"/>
+                  <g clip-path="url(#clipSola)">
+                    <g class="foot-crease">
+                      <path d="M126 262 C176 244 248 244 312 264"/>
+                      <path d="M138 306 C184 292 246 292 300 308"/>
+                      <path d="M182 552 C210 540 248 540 276 552"/>
+                      <path d="M154 448 C176 440 202 438 224 442"/>
+                    </g>
+                    <g class="foot-region" data-region="calcanhar"><ellipse cx="228" cy="556" rx="62" ry="54"/></g>
+                    <g class="foot-region" data-region="arco"><ellipse cx="146" cy="402" rx="36" ry="74"/></g>
+                    <g class="foot-region" data-region="antepé"><ellipse cx="214" cy="264" rx="88" ry="48"/></g>
+                    <g class="foot-region" data-region="dedos-planta">
+                      <ellipse cx="146" cy="152" rx="30" ry="34"/><ellipse cx="208" cy="158" rx="22" ry="26"/>
+                      <ellipse cx="252" cy="174" rx="19" ry="23"/>
+                    </g>
+                    <g class="foot-region" data-region="interdedos"><ellipse cx="300" cy="206" rx="28" ry="26"/></g>
+                  </g>
+                </svg>
+                <figcaption class="foot-face-tag">sola</figcaption>
+              <div class="c-pe-pins" data-pins="planta"></div>
+            </figure>
+            <figure class="c-pe-face" data-cpe="dorso">
+<svg class="foot-svg" viewBox="0 0 420 660" role="img" aria-label="Desenho do dorso do pé com regiões selecionáveis">
+                  <defs>
+                    <linearGradient id="fgDorso" x1="0.1" y1="0" x2="0.9" y2="1">
+                      <stop offset="0%" stop-color="var(--fg-1)"/><stop offset="100%" stop-color="var(--fg-2)"/>
+                    </linearGradient>
+                    <clipPath id="clipDorso"><path d="M114 196 C112 136 180 128 180 174 C180 136 234 138 234 182 C234 154 274 164 274 198 C274 174 310 184 310 216 C310 196 342 204 342 238 C350 272 336 312 322 352 C308 396 296 436 288 476 C282 506 280 530 276 554 C272 582 272 612 276 652 L180 652 C182 612 178 582 170 554 C162 524 152 494 144 460 C134 420 122 374 116 328 C112 294 110 240 114 196 Z"/></clipPath>
+                  </defs>
+                  <path class="foot-body" fill="url(#fgDorso)" d="M114 196 C112 136 180 128 180 174 C180 136 234 138 234 182 C234 154 274 164 274 198 C274 174 310 184 310 216 C310 196 342 204 342 238 C350 272 336 312 322 352 C308 396 296 436 288 476 C282 506 280 530 276 554 C272 582 272 612 276 652 L180 652 C182 612 178 582 170 554 C162 524 152 494 144 460 C134 420 122 374 116 328 C112 294 110 240 114 196 Z"/>
+                  <g clip-path="url(#clipDorso)">
+                    <g class="foot-nails">
+                      <ellipse cx="146" cy="158" rx="16" ry="19"/><ellipse cx="208" cy="166" rx="11" ry="14"/>
+                      <ellipse cx="254" cy="182" rx="10" ry="12"/><ellipse cx="290" cy="202" rx="8" ry="10"/>
+                      <ellipse cx="322" cy="228" rx="7" ry="9"/>
+                    </g>
+                    <g class="foot-crease">
+                      <path d="M172 262 C200 310 222 364 236 420"/>
+                      <path d="M216 246 C240 296 258 350 266 408"/>
+                      <path d="M258 256 C274 300 284 346 286 394"/>
+                      <path d="M196 574 C214 564 240 564 256 574"/>
+                    </g>
+                    <g class="foot-region" data-region="unhas">
+                      <ellipse cx="146" cy="158" rx="30" ry="34"/><ellipse cx="208" cy="164" rx="22" ry="26"/>
+                    </g>
+                    <g class="foot-region" data-region="peito"><ellipse cx="236" cy="330" rx="56" ry="70"/></g>
+                    <g class="foot-region" data-region="dedos-dorso">
+                      <ellipse cx="254" cy="180" rx="19" ry="23"/><ellipse cx="290" cy="200" rx="17" ry="21"/>
+                      <ellipse cx="322" cy="226" rx="15" ry="19"/>
+                    </g>
+                    <g class="foot-region" data-region="tornozelo"><ellipse cx="228" cy="600" rx="56" ry="50"/></g>
+                    <g class="foot-region" data-region="cutaneo"><ellipse cx="166" cy="436" rx="34" ry="58"/></g>
+                  </g>
+                </svg>
+                <figcaption class="foot-face-tag">dorso</figcaption>
+              <div class="c-pe-pins" data-pins="dorso"></div>
+            </figure>
+          </div>
+
+          <p class="c-pe-legend" id="cPeLegend">Regi&otilde;es da sola</p>
+          <ul class="c-pe-chips" id="cPeChips" role="list"></ul>
+          <p class="c-pe-fine">Ilustra&ccedil;&atilde;o anat&ocirc;mica simplificada, educativa. N&atilde;o &eacute; diagn&oacute;stico: s&oacute; a avalia&ccedil;&atilde;o presencial define o seu caso.</p>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============ O CONSULTÓRIO, ANTES DE QUALQUER TEXTO ============ -->
+    <section class="c-midia" id="midia">
+      <div class="container c-sec-head">
+        <p class="eyebrow reveal">Direto do consultório</p>
+        <h2 class="reveal" style="--d:80ms">Você vê <em>antes</em> de agendar.</h2>
+        <p class="lead reveal" style="--d:140ms">Foto e vídeo enviados pela Clau. Sem banco de imagem, sem montagem de resultado.</p>
+      </div>
+      <div class="c-reel" data-reel role="group" aria-label="Registros reais do consultório — arraste ou use as setas" tabindex="0">
+        <figure class="c-reel-item reveal">
+          <div class="video-shell" data-dur="0:28">
+            <video width="640" height="1138" preload="none" playsinline data-poster="assets/img/real-clinic-session-640.webp?v=20261213c9" aria-label="V&iacute;deo real do consult&oacute;rio enviado pela profissional">
+              <source src="assets/video/avaliacao.mp4" type="video/mp4">
+              Seu navegador n&atilde;o suporta v&iacute;deo. Fale com a Clau pelo WhatsApp.
+            </video>
+            <button class="video-cover" aria-label="Reproduzir o v&iacute;deo enviado pela profissional">
+              <span class="video-cover-scrim" aria-hidden="true"></span>
+              <span class="video-chip">registro real</span>
+              <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-play"/></svg></span>
+              <span class="video-cover-hint">toque para assistir</span>
+            </button>
+          </div>
+          <figcaption class="c-reel-cap"><span>Avaliação no consultório</span><span class="c-reel-tag">vídeo · sem áudio</span></figcaption>
+        </figure>
+
+        <figure class="c-reel-item reveal" style="--d:60ms">
+          <img src="assets/img/real-micromotor-heel-640.webp?v=20261213c9" width="640" height="1138" loading="lazy" decoding="async" alt="Registro real em close do disco rotativo do micromotor sobre a pele espessada da planta do p&eacute;, com luvas azuis &mdash; registro real do consult&oacute;rio, n&atilde;o &eacute; imagem de resultado">
+          <figcaption class="c-reel-cap"><span>Micromotor na pele espessada</span><span class="c-reel-tag">registro real</span></figcaption>
+        </figure>
+
+        <figure class="c-reel-item reveal" style="--d:120ms">
+          <img src="assets/img/real-laser-hand-640.webp?v=20261213c9" width="640" height="1138" loading="lazy" decoding="async" alt="Claudete Haddad de jaleco, touca, m&aacute;scara e &oacute;culos de prote&ccedil;&atilde;o aplica o ponteiro de laser de baixa pot&ecirc;ncia, com a luz vermelha acesa, no p&eacute; de uma paciente deitada &mdash; registro real do consult&oacute;rio, n&atilde;o &eacute; imagem de resultado">
+          <figcaption class="c-reel-cap"><span>Laser de baixa potência</span><span class="c-reel-tag">registro real</span></figcaption>
+        </figure>
+
+        <figure class="c-reel-item reveal" style="--d:180ms">
+          <img src="assets/img/real-core-callus-640.webp?v=20261213c9" width="640" height="853" loading="lazy" decoding="async" alt="Calo plantar durante atendimento podol&oacute;gico &mdash; registro real do consult&oacute;rio, n&atilde;o &eacute; imagem de resultado">
+          <figcaption class="c-reel-cap"><span>Calo com núcleo</span><span class="c-reel-tag">registro real</span></figcaption>
+        </figure>
+
+        <figure class="c-reel-item reveal" style="--d:240ms">
+          <img src="assets/img/real-dressing-toe-640.webp?v=20261213c9" width="640" height="853" loading="lazy" decoding="async" alt="Registro real de pel&iacute;cula transparente protegendo a regi&atilde;o dos dedos durante o atendimento, com luvas azuis &mdash; registro real do consult&oacute;rio, n&atilde;o &eacute; imagem de resultado">
+          <figcaption class="c-reel-cap"><span>Curativo e proteção</span><span class="c-reel-tag">registro real</span></figcaption>
+        </figure>
+
+        <figure class="c-reel-item reveal" style="--d:300ms">
+          <img src="assets/img/real-marking-points-640.webp?v=20261213c9" width="640" height="854" loading="lazy" decoding="async" alt="Registro real da anamnese: a planta do p&eacute; sustentada por m&atilde;os enluvadas sobre a ficha impressa de hist&oacute;rico, com pequenos pontos escuros de caneta na pele &mdash; registro real do consult&oacute;rio, n&atilde;o &eacute; imagem de resultado">
+          <figcaption class="c-reel-cap"><span>Anamnese antes de tocar</span><span class="c-reel-tag">registro real</span></figcaption>
+        </figure>
+      </div>
+      <div class="container c-reel-bar reveal">
+        <span class="c-reel-prog" aria-hidden="true"><i id="reelProg"></i></span>
+        <div class="c-reel-row">
+          <p class="c-reel-hint">
+            <span class="c-reel-chev" aria-hidden="true">
+              <svg class="icon"><use href="#i-chev-r"/></svg><svg class="icon"><use href="#i-chev-r"/></svg>
+            </span>
+            Arraste para ver o material do consultório
+          </p>
+          <span class="c-reel-side">
+            <span class="c-reel-count" id="reelCount">1<small>&thinsp;/&thinsp;6</small></span>
+            <button type="button" class="c-reel-arrow" data-reel-go="-1" aria-label="Registro anterior">
+              <svg class="icon" aria-hidden="true"><use href="#i-chev-l"/></svg>
+            </button>
+            <button type="button" class="c-reel-arrow" data-reel-go="1" aria-label="Próximo registro">
+              <svg class="icon" aria-hidden="true"><use href="#i-chev-r"/></svg>
+            </button>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ONDE É ============ -->
+    <section class="c-sec c-visit" id="visita">
+      <div class="container">
+        <p class="eyebrow reveal">Onde é</p>
+        <h2 class="reveal" style="--d:80ms">Fale com a Clau pelo <em>WhatsApp.</em></h2>
+        <ul class="c-visit-list reveal" style="--d:140ms">
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
+            <span><strong>R. Maria Rosa Correia, 827</strong>Vila Antártica · Praia Grande/SP · 11721-070</span>
+          </li>
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="#i-cal"/></svg>
+            <span><strong>Atendimento com horário marcado</strong>A agenda é combinada direto no WhatsApp</span>
+          </li>
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>
+            <span><strong>+55 13 98144-0155</strong>Atendimento direto com a Clau</span>
+          </li>
+        </ul>
+        <a class="btn btn-primary btn-xl magnetic reveal" style="--d:200ms" href="https://wa.me/5513981440155?text=Ol%C3%A1%2C%20Clau!%20Conheci%20seu%20site%20e%20gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20atendimento%20e%20hor%C3%A1rios%20dispon%C3%ADveis." target="_blank" rel="noopener">
+          <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>
+          <span>Agendar pelo WhatsApp</span>
+          <span class="shine" aria-hidden="true"></span>
+        </a>
+        <p class="c-visit-alt reveal" style="--d:240ms">
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=R.+Maria+Rosa+Correia%2C+827+-+Vila+Ant%C3%A1rtica%2C+Praia+Grande%2FSP%2C+11721-070" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Abrir no mapa</a>
+          <a href="https://instagram.com/podologa.claudete" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-ig"/></svg>@podologa.claudete</a>
+        </p>
+      </div>
+    </section>
+
+  <dialog class="c-sheet" id="cSheet" aria-label="Regi&otilde;o escolhida no p&eacute;">
+    <div class="c-sheet-inner">
+      <span class="c-sheet-grip" aria-hidden="true"></span>
+      <button type="button" class="c-sheet-x" data-sheet-close aria-label="Fechar">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+      <div class="c-sheet-body" id="cSheetBody"></div>
+    </div>
+  </dialog>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-seal" aria-hidden="true">
+      <span class="seal-rule"></span>
+      <svg class="seal-mark" viewBox="0 0 120 240" focusable="false">
+        <path d="M60 236C56 180 64 120 60 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <path d="M60 190C40 182 28 164 30 142c22 4 32 22 30 48zM60 150c20-8 32-26 30-48-22 4-32 22-30 48zM60 108C42 100 32 84 34 64c20 4 28 20 26 44zM60 70c18-8 26-22 24-40-18 4-26 18-24 40z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="60" cy="8" r="3.4" fill="currentColor"/>
+      </svg>
+      <span class="seal-rule"></span>
+    </div>
+    <div class="container footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="Voltar ao início">
+          <span class="brand-face"><img src="assets/img/clau-nav-retrato.webp" alt="" width="40" height="40" loading="lazy" decoding="async"></span>
+          <span class="brand-text brand-text-light">
+            <strong>Claudete Haddad</strong>
+            <small>Podologia</small>
+          </span>
+        </a>
+        <p class="footer-tag">Cuidado com a pele e as unhas dos pés.</p>
+        <a class="footer-whats" href="https://wa.me/5513981440155?text=Ol%C3%A1%2C%20Clau!%20Conheci%20seu%20site%20e%20gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20atendimento%20e%20hor%C3%A1rios%20dispon%C3%ADveis." target="_blank" rel="noopener">
+          <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>
+          <span>Agendar pelo WhatsApp</span>
+        </a>
+        <div class="footer-social">
+          <a href="https://instagram.com/podologa.claudete" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-ig"/></svg><span>@podologa.claudete</span></a>
+          <a href="https://instagram.com/claudete.haddad.9" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-ig"/></svg><span>@claudete.haddad.9</span></a>
+        </div>
+      </div>
+      <nav class="footer-col" aria-label="Navegação do rodapé">
+        <h3>Conheça o site</h3>
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="sobre.html">Sobre a Clau</a></li>
+          <li><a href="tratamentos.html">Tratamentos</a></li>
+          <li><a href="index.html#galeria">Galeria</a></li>
+          <li><a href="index.html#biosseguranca">Biossegurança</a></li>
+          <li><a href="tratamentos.html#duvidas">Dúvidas frequentes</a></li>
+        </ul>
+      </nav>
+      <div class="footer-col footer-info">
+        <h3>Atendimento</h3>
+        <address class="footer-line">
+          <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
+          <span>R. Maria Rosa Correia, 827<br>Vila Antártica · Praia Grande · SP</span>
+        </address>
+        <p class="footer-line"><svg class="icon" aria-hidden="true"><use href="#i-cal"/></svg><span>Atendimento com horário marcado<br></span></p>
+        <p class="footer-line"><svg class="icon" aria-hidden="true"><use href="#i-card"/></svg><span>Cartão, débito e NFC · estacionamento no local<br></span></p>
+        <p class="footer-line"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span>Outro contato: (13) 99652-1359</span></p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span id="year">2026</span> Claudete Haddad · Podologia — Praia Grande, SP</p>
+      <p class="footer-credit">Site por <span>Vistanology</span></p>
+      <a class="footer-top-link" href="#topo">Voltar ao topo <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a>
+    </div>
+  </footer>
+
+  <a class="fab-whatsapp" id="fabWhatsapp" href="https://wa.me/5513981440155?text=Ol%C3%A1%2C%20Clau!%20Conheci%20seu%20site%20e%20gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20atendimento%20e%20hor%C3%A1rios%20dispon%C3%ADveis." target="_blank" rel="noopener" aria-label="Agendar pelo WhatsApp">
+    <span class="fab-ring" aria-hidden="true"></span>
+    <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>
+    <span class="fab-label" aria-hidden="true">Agendar pelo WhatsApp</span>
+    <span class="fab-label-compact" aria-hidden="true">Agendar</span>
+  </a>
+</body>
+</html>
